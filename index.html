@@ -2966,7 +2966,13 @@ else if(mode==='player'&&!U.page){const pa=pAlarm();if(pa){h=pa;k='pa'}else if(U
 ov.innerHTML=h;ov.dataset.k=k;ov.className=h?('on'+(k==='rx'?' rx':'')):''}
 // ---------- hub: game actions ----------
 function newGame(){const s=H.set,n=H.names.length,imp=n<6?1:s.imp;
-const g={seed:Math.floor(Math.random()*4096),n,imp,sher:s.sher,jest:s.jest,eng:s.eng,exe:s.exe,chaos:imp>1&&s.chaos,sil:s.sil,tpp:s.tpp,cd:s.cd,mask:s.mask};
+const g={seed:0,n,imp,sher:s.sher,jest:s.jest,eng:s.eng,exe:s.exe,chaos:imp>1&&s.chaos,sil:s.sil,tpp:s.tpp,cd:s.cd,mask:s.mask};
+// Impostor rotation: nobody is impostor again until everyone has had a turn (kept by name, never shown).
+const names=H.names.map((x,i)=>(x||'').trim()||COLORS[i][0]);let past=(H.pastImp||[]).filter(x=>names.includes(x));
+if(names.filter(x=>!past.includes(x)).length<imp)past=(H.lastImp||[]).filter(x=>names.includes(x));
+let pick=null,imps=[];for(let k=0;k<400&&pick==null;k++){const sd=Math.floor(Math.random()*4096),d=deal({...g,seed:sd}),im=d.roles.map((r,i)=>r==='imp'?names[i]:null).filter(Boolean);if(im.every(x=>!past.includes(x))){pick=sd;imps=im}}
+if(pick==null){pick=Math.floor(Math.random()*4096);const d=deal({...g,seed:pick});imps=d.roles.map((r,i)=>r==='imp'?names[i]:null).filter(Boolean)}
+g.seed=pick;H.pastImp=[...past,...imps];H.lastImp=imps;
 Object.assign(H,{g,code:encode(g),phase:'lobby',view:'lobby',dead:Array(n).fill(false),em:Array(n).fill(0),done:[],fake:[],shown:0,round:1,sab:{st:'idle'},sabUsed:false,bmUsed:false,bm:null,lastBm:null,meet:null,win:null});
 derive();save();render();scrollTo(0,0)}
 function doUpload(s,code){const r=D.roles[s];
