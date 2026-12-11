@@ -2608,12 +2608,13 @@ var qrcode = function() {
 {
 const $=s=>document.querySelector(s);
 const app=$('#app'),ov=$('#ov'),hd=$('#hd');
-const V=7;
+const V=8;
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const COLORS=[['Red','#ef3340'],['Blue','#4a78ff'],['Green','#25c35c'],['Pink','#ff6fb5'],['Orange','#ff8c1a'],['Yellow','#ffd60a'],['Purple','#a066ff'],['Cyan','#2fe0e6'],['White','#f4f7f9'],['Brown','#a8683f']];
 const LIGHT=[2,3,4,5,7,8];
 const CDS=[60,90,120,180];
-// name, spot, what the player does, what the host sets up, visual task, things to buy, fixed digits (riddle answers)
+// name, spot, what the player does, what the host sets up, visual task, things to buy, fixed digits (riddle answers), special card
+const MORSE=['-----','.----','..---','...--','....-','.....','-....','--...','---..','----.'];
 const TASKS=[
 ['Duck rescue','Pool deck','From the edge, net out the ducks marked A, B and C. Each belly hides a digit. Read them in your order, then toss them back. Never get in the water.','6 or more rubber ducks in the pool and a net. Mark 3 ducks A, B, C on their backs and write their digit on the belly with an oil-based paint marker (normal Sharpie fades in pool water). The other ducks are decoys.',1,['6 or more rubber ducks','Pool net or skimmer (check if the house has one)','Oil-based paint marker']],
 ['Cookie face','Kitchen','Sit in the chair, cookie on your forehead, and get it into your mouth with no hands. Tip your head back: the digits A, B and C are above you.','A chair and a pack of cookies, one each. Stick 3 notes A, B, C on the ceiling or high wall right above the chair, readable only with your head tipped back.',0,['Cookies, about 30 for a night of games']],
@@ -2625,7 +2626,10 @@ const TASKS=[
 ['Laser maze','Hallway','Get from one end of the hallway to the other without touching a single string. Touch one and you start again. The cards for A, B and C are taped at the far end.','Criss-cross red yarn across a hallway at different heights, ankle to chest, taped to the walls with painter’s tape. Tape 3 cards with the digits at the far end. Pick a hallway where nobody can reach that end without going through the maze.',1,['Red yarn (1 ball)']],
 ['Birthday portrait','Lounge','Draw the birthday girl in 30 seconds and sign it with your colour. Then lift the pad: the digits A, B and C are on the board underneath. Birthday girl: self-portrait.','A sketchpad on a clipboard or tray and a pen. A card with the 3 digits under the pad. She keeps the pad after.',0,['Sketchpad','Pens','Clipboard or tray']],
 ['UV secret scan','Bathroom','Close the door, turn off the light and shine the UV torch on the card taped to the mirror. The digits for A, B and C glow. Lights back on when you leave.','Write the 3 digits on a white card with the UV invisible-ink pen and tape it to the mirror. Leave the pen’s UV light on the counter, tied to something so it stays there.',0,['UV invisible-ink pen with a built-in light (get 2 in case one dies)']],
-['Crack the riddles','Lounge','Solve the 3 riddles on the card. Each answer is a single digit: riddle A gives piece A, riddle B gives piece B, riddle C gives piece C. Whisper your answers, don’t shout them.','Write these on a card. A: What number has as many letters as its value? B: If two’s company and three’s a crowd, what are four and five? C: How many Sidemen were there when the group first formed? The answers are fixed: A 4, B 9, C 6.',0,[],[4,9,6]]
+['Crack the riddles','Lounge','Solve the 3 riddles on the card. Each answer is a single digit: riddle A gives piece A, riddle B gives piece B, riddle C gives piece C. Whisper your answers, don’t shout them.','Write these on a card. A: What comes next: O, T, T, F, F, S, S, E, … ? B: A snail is at the bottom of a 10-metre well. Every day it climbs 3 metres, every night it slides back 2. On which day does it get out? C: A girl has as many brothers as sisters, but each of her brothers has only half as many brothers as sisters. How many kids are in the family? The answers are fixed: A 9, B 8, C 7. Optional hint envelope (open it only after 10 squats): A, they’re first letters. B, watch the last day. C, try 4 girls.',0,['An envelope for the hints (optional)'],[9,8,7]],
+['Word lock','Front room','Solve the riddle on the card to get a 4-letter word, then dial it into the padlock on the pencil case. Inside is a card with the digits for A, B and C. Lock it again and scramble the dials before you leave.','Set a resettable 4-letter word padlock to CAKE (or another word your lock can make) and lock it on a zip pencil case with the digit card inside. Riddle card for CAKE: I have layers but I’m not an onion, I get lit up once a year, and everyone sings to me. What am I?',0,['A resettable 4-letter word padlock','A zip pencil case or pouch']],
+['Fix comms','Study','Decode the 3 Morse code messages on the card using the Morse key. Each message is one digit: message A is piece A, and so on.','Two index cards. On one, copy the Morse key for 0 to 9. On the other, write messages A, B and C in dots and dashes. Station set-up shows exactly what to write.',0,[],null,'morse'],
+['Birthday jigsaw','Upstairs landing','Put together the photo of the birthday girl. The digits for A, B and C are written across it, so you only see them once it’s done. Break it up and put the pieces back in the box.','Print a photo of her (letter or A4 size), write A, B and C with their digits big across it in marker, then cut it into about 12 pieces. Keep the pieces in a small box.',0,['A printed photo of her','Scissors and a small box']]
 ];
 const ALWAYS=['Waterproof marker','Painter’s tape','Index cards or sticky notes','Glow sticks or wristbands in each player’s colour','A Bluetooth speaker for the Ship Computer (optional, for the announcer)'];
 const ROLES={
@@ -2653,13 +2657,13 @@ const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':
 
 // The game code carries the seed and every setting the phones need, so no server is involved.
 function encode(g){let v=0;const put=(x,b)=>{v=v*2**b+x};
-put(g.seed,11);put(g.n-4,3);put(g.imp-1,1);put(g.sher?1:0,1);put(g.jest?1:0,1);put(g.eng?1:0,1);put(g.exe?1:0,1);put(g.chaos?1:0,1);put(g.sil?1:0,1);put(g.tpp-3,2);put(g.cd,2);put(g.mask,11);
-v=v*16+ck(v);let s='';for(let i=7;i>=0;i--)s+=ALPH[Math.floor(v/32**i)%32];return s.slice(0,4)+'-'+s.slice(4)}
-function decode(str){const s=String(str||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!==8)return null;let v=0;
+put(g.seed,12);put(g.n-4,3);put(g.imp-1,1);put(g.sher?1:0,1);put(g.jest?1:0,1);put(g.eng?1:0,1);put(g.exe?1:0,1);put(g.chaos?1:0,1);put(g.sil?1:0,1);put(g.tpp-3,2);put(g.cd,2);put(g.mask,14);
+v=v*16+ck(v);let s='';for(let i=8;i>=0;i--)s+=ALPH[Math.floor(v/32**i)%32];return s.slice(0,4)+'-'+s.slice(4)}
+function decode(str){const s=String(str||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!==9)return null;let v=0;
 for(const c of s){const i=ALPH.indexOf(c);if(i<0)return null;v=v*32+i}
 const chk=v%16;v=Math.floor(v/16);if(ck(v)!==chk)return null;
 const take=b=>{const x=v%2**b;v=Math.floor(v/2**b);return x};
-const mask=take(11),cd=take(2),tpp=take(2)+3,sil=!!take(1),chaos=!!take(1),exe=!!take(1),eng=!!take(1),jest=!!take(1),sher=!!take(1),imp=take(1)+1,n=take(3)+4,seed=take(11);
+const mask=take(14),cd=take(2),tpp=take(2)+3,sil=!!take(1),chaos=!!take(1),exe=!!take(1),eng=!!take(1),jest=!!take(1),sher=!!take(1),imp=take(1)+1,n=take(3)+4,seed=take(12);
 if(n>10||!mask)return null;return{seed,n,imp,sher,jest,eng,exe,chaos,sil,tpp,cd,mask}}
 const TASKROLE=r=>r==='crew'||r==='sheriff'||r==='engineer';
 function deal(g){const r=rng(g.seed*7919+17);const order=shuffle([...Array(g.n).keys()],r);const roles=Array(g.n).fill('crew');let k=0;
@@ -2683,7 +2687,7 @@ const ordTxt=(g,s,t)=>ord(g,s,t).map(i=>'ABC'[i]).join(' → ');
 const pieceDigits=key=>TASKS.map((t,i)=>t[6]?t[6].slice():shuffle([0,1,2,3,4,5,6,7,8,9],rng(key*1009+i*97+5)).slice(0,3));
 
 function defHub(){return{v:V,phase:'setup',view:"setup",step:1,names:['Maya','Jordan','Priya','Leo','Sam','Ava'],sample:true,bday:0,
-set:{...ROLELESS,sil:true,tpp:4,cd:0,mask:2047,disc:90,vtime:30,bar:'meet',em:1,reactor:45,dbl:true,voice:true},key:1212}}
+set:{...ROLELESS,sil:true,tpp:4,cd:0,mask:16383,disc:90,vtime:30,bar:'meet',em:1,reactor:45,dbl:true,voice:true},key:1212}}
 
 let mode='home',H=defHub(),P={},D=null,SD=[],PG=null,PD=null;
 const U={modal:null,splash:null,tools:0,tab:'role',hold:0,last:0,err:'',code:'',endArm:0,leaveArm:0,seen:{},pm:null,lastMeet:null,lastVis:null,lastPhase:null};
@@ -2860,7 +2864,7 @@ return `<div class="wrap wide"><div><button class="btn ghost sm" data-act="back"
 <div class="card"><div class="opt"><div class="lb"><b>Digit set</b><span class="sm">Same number gives the same digits on any device. Only change it before you write on anything.</span></div>
 <div class="row2" style="flex:0 1 auto"><input class="in" id="dkey" type="number" inputmode="numeric" min="1000" max="9999" value="${H.key}" style="width:140px;flex:none" aria-label="Digit set number"><button class="btn ghost sm" data-act="rekey">Random</button></div></div>
 <button class="btn ghost" data-act="copy">Copy everything as text</button></div>
-<div class="cards">${en.map(i=>{const t=TASKS[i];return `<div class="sc"><div class="hdr"><span class="sn">${i+1}</span><b>${t[0]}</b>${t[4]?'<span class="vb">Visual</span>':''}</div><p class="sm">${t[1]}</p><p>${t[2]}</p><p class="sm">Set up: ${t[3]}</p><div class="pcs">${SD[i].map((d,j)=>`<div><span>Piece ${'ABC'[j]}</span><b>${d}</b></div>`).join('')}</div></div>`}).join('')}</div></div>`}
+<div class="cards">${en.map(i=>{const t=TASKS[i];return `<div class="sc"><div class="hdr"><span class="sn">${i+1}</span><b>${t[0]}</b>${t[4]?'<span class="vb">Visual</span>':''}</div><p class="sm">${t[1]}</p><p>${t[2]}</p><p class="sm">Set up: ${t[3]}</p>${t[7]==='morse'?`<p class="sm">Morse key: ${MORSE.map((m,k)=>`${k} ${m}`).join(' · ')}</p><p><b>Write on the message card:</b> A ${MORSE[SD[i][0]]} · B ${MORSE[SD[i][1]]} · C ${MORSE[SD[i][2]]}</p>`:''}<div class="pcs">${SD[i].map((d,j)=>`<div><span>Piece ${'ABC'[j]}</span><b>${d}</b></div>`).join('')}</div></div>`}).join('')}</div></div>`}
 
 // ---------- hub: lobby, play ----------
 function joinUrl(){const q=new URLSearchParams();q.set('g',String(H.code).replace(/-/g,''));if(QS.get('broker'))q.set('broker',QS.get('broker'));return location.origin+location.pathname+'?'+q}
@@ -2960,7 +2964,7 @@ else if(mode==='player'&&!U.page){const pa=pAlarm();if(pa){h=pa;k='pa'}else if(U
 ov.innerHTML=h;ov.dataset.k=k;ov.className=h?('on'+(k==='rx'?' rx':'')):''}
 // ---------- hub: game actions ----------
 function newGame(){const s=H.set,n=H.names.length,imp=n<6?1:s.imp;
-const g={seed:Math.floor(Math.random()*2048),n,imp,sher:s.sher,jest:s.jest,eng:s.eng,exe:s.exe,chaos:imp>1&&s.chaos,sil:s.sil,tpp:s.tpp,cd:s.cd,mask:s.mask};
+const g={seed:Math.floor(Math.random()*4096),n,imp,sher:s.sher,jest:s.jest,eng:s.eng,exe:s.exe,chaos:imp>1&&s.chaos,sil:s.sil,tpp:s.tpp,cd:s.cd,mask:s.mask};
 Object.assign(H,{g,code:encode(g),phase:'lobby',view:'lobby',dead:Array(n).fill(false),em:Array(n).fill(0),done:[],fake:[],shown:0,round:1,sab:{st:'idle'},sabUsed:false,bmUsed:false,bm:null,lastBm:null,meet:null,win:null});
 derive();save();render();scrollTo(0,0)}
 function doUpload(s,code){const r=D.roles[s];
@@ -3018,7 +3022,7 @@ if(m.t==='vote'){const mt=H.meet;if(H.phase!=='meet'||!mt||mt.step!=='vote'||H.d
 
 // ---------- player views ----------
 function vJoin(){return `<div class="wrap"><div class="head"><p class="eyebrow">Player</p><h1>Join the game</h1><p class="lead">Type the code shown on the Ship Computer.</p></div>
-<form id="jf" class="list"><input id="code" class="in codein" value="${esc(U.code)}" placeholder="ABCD-EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" aria-label="Game code"><button class="btn pri full">Join</button></form>
+<form id="jf" class="list"><input id="code" class="in codein" value="${esc(U.code)}" placeholder="ABCD-EFGH2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Game code"><button class="btn pri full">Join</button></form>
 ${U.err?`<p class="err">${esc(U.err)}</p>`:''}
 <button class="btn ghost full" data-act="page" data-p="rules">How to play</button></div>`}
 function vPick(){return `<div class="wrap"><div class="head"><p class="eyebrow">Almost in</p><h1>Which colour are you?</h1><p class="lead">Find your name on the Ship Computer. Your colour is next to it.</p></div>
@@ -3131,7 +3135,7 @@ cards:()=>{H.view='cards';render();scrollTo(0,0)},
 back:()=>{H.view=H.phase==='lobby'?'lobby':'setup';render()},
 rekey:()=>{H.key=1000+Math.floor(Math.random()*9000);derive();save();render();toast('New digits made')},
 copy:()=>{const en=TASKS.map((t,i)=>i).filter(i=>(H.set.mask>>i)&1);
-const txt='SHOPPING LIST\n'+[...new Set([...ALWAYS,...en.flatMap(i=>TASKS[i][5])])].map(x=>'- '+x).join('\n')+`\n\nSTATIONS (digit set ${H.key})\n\n`+en.map(i=>{const t=TASKS[i];return `Station ${i+1}: ${t[0]} (${t[1]})${t[4]?' [visual]':''}\n${t[2]}\nSet up: ${t[3]}\nA = ${SD[i][0]}   B = ${SD[i][1]}   C = ${SD[i][2]}`}).join('\n\n');
+const txt='SHOPPING LIST\n'+[...new Set([...ALWAYS,...en.flatMap(i=>TASKS[i][5])])].map(x=>'- '+x).join('\n')+`\n\nSTATIONS (digit set ${H.key})\n\n`+en.map(i=>{const t=TASKS[i];return `Station ${i+1}: ${t[0]} (${t[1]})${t[4]?' [visual]':''}\n${t[2]}\nSet up: ${t[3]}\nA = ${SD[i][0]}   B = ${SD[i][1]}   C = ${SD[i][2]}${t[7]==='morse'?`\nMorse message card: A ${MORSE[SD[i][0]]}   B ${MORSE[SD[i][1]]}   C ${MORSE[SD[i][2]]}\nMorse key: ${MORSE.map((m,k)=>k+' '+m).join('  ')}`:''}`}).join('\n\n');
 try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy was blocked. Write them from this screen.'))}catch(e){toast('Copy was blocked. Write them from this screen.')}},
 create:()=>newGame(),
 tosetup:()=>{H.phase='setup';H.view='setup';H.step=2;save();render();scrollTo(0,0)},
@@ -3190,7 +3194,7 @@ leave:()=>{const now=Date.now();if(U.leaveArm>now){U.leaveArm=0;P={v:V,done:[]};
 document.addEventListener('click',e=>{ac();const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b,e)});
 document.addEventListener('input',e=>{const t=e.target;
 if(t.dataset.name!=null){H.names[+t.dataset.name]=t.value;H.sample=false;save()}
-if(t.id==='code'){let v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(v.length>4)v=v.slice(0,4)+'-'+v.slice(4);t.value=v;U.code=v;U.err=''}});
+if(t.id==='code'){let v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);if(v.length>4)v=v.slice(0,4)+'-'+v.slice(4);t.value=v;U.code=v;U.err=''}});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.name!=null)render();
 if(t.id==='bday'){H.bday=+t.value;save();render()}
@@ -3198,7 +3202,7 @@ if(t.id==='dkey'){const k=Math.round(+t.value);if(k>=1000&&k<=9999){H.key=k;deri
 if(t.dataset.mask!=null){H.set.mask^=1<<+t.dataset.mask;save();render()}
 if(t.dataset.done!=null){const x=+t.dataset.done;P.done=P.done.includes(x)?P.done.filter(y=>y!==x):[...P.done,x];save();render()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='jf')return;const g=decode(U.code);
-if(!g){U.err='That code doesn’t work. Check it against the Ship Computer: 8 letters and numbers, no O, I, 0 or 1.';render();return}
+if(!g){U.err='That code doesn’t work. Check it against the Ship Computer: 9 letters and numbers, no O, I, 0 or 1.';render();return}
 P={v:V,code:U.code,seat:null,done:[],dead:false,ghost:false,cdFrom:null,shot:false,buzz:false};U.err='';derive();save();render();scrollTo(0,0)});
 document.addEventListener('pointerdown',e=>{const p=e.target.closest('[data-pad]');if(p){pads[p.dataset.pad]=true;p.classList.add('on');try{p.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}
 const h=e.target.closest('[data-hold]');if(h)h.classList.add('show')});
