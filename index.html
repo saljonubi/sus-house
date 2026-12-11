@@ -257,6 +257,7 @@ body.ph{padding-bottom:110px}
 .cd i{position:absolute;left:0;top:0;bottom:0;width:100%;background:color-mix(in srgb,var(--acc) 28%,var(--s2))}
 .cd span{position:relative}
 .cd.ready{background:var(--acc);color:var(--acc-ink)}
+.cd.wait{font-size:20px}
 .codein{font:800 42px Inter,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase;min-height:84px}
 .sil{display:flex;flex-wrap:wrap;gap:10px}
 .sil .chip b{font:800 22px Inter,sans-serif;color:var(--gold)}
@@ -2607,7 +2608,7 @@ var qrcode = function() {
 {
 const $=s=>document.querySelector(s);
 const app=$('#app'),ov=$('#ov'),hd=$('#hd');
-const V=5;
+const V=6;
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const COLORS=[['Red','#ef3340'],['Blue','#4a78ff'],['Green','#25c35c'],['Pink','#ff6fb5'],['Orange','#ff8c1a'],['Yellow','#ffd60a'],['Purple','#a066ff'],['Cyan','#2fe0e6'],['White','#f4f7f9'],['Brown','#a8683f']];
 const LIGHT=[2,3,4,5,7,8];
@@ -2619,10 +2620,9 @@ const TASKS=[
 ['Fuel the engines','Kitchen','Move 10 sweets from bowl 1 to bowl 2 using only a straw. The digits A, B and C are on the bottom of bowl 1, under the sweets. Pour them back after.','Two bowls, small sweets, a pack of straws. Write the 3 digits on a card in the bottom of bowl 1, then cover it with sweets.',0,['2 bowls','Small sweets (Skittles, M&Ms)','Pack of straws']],
 ['Cup pyramid','Dining table','Unstack the 10 cups and build a 4-3-2-1 pyramid. Cups A, B and C have a digit inside. Read them in your order, then nest all 10 back into one stack.','10 plastic cups. Write A, B, C on the outside of 3 cups and the digit inside the bottom. Nest them in the middle of the stack.',1,['10 plastic cups']],
 ['Flip cup','Kitchen table','Flick each cup off the table edge so it lands upside down. When it lands, the digit on its base shows. Stand them back up after.','3 plastic cups standing upright: letter A, B, C on the side, digit on the base.',0,['3 plastic cups']],
-['Keep it up','Biggest room','Keep the balloon in the air for 15 taps and read the digits A, B and C off it while it flies. Catch it or drop it and you start again.','A balloon with A, B, C and their digits written small in marker. Keep a spare.',0,['Balloons (a few spares)']],
+['Pong shot','Games room','Throw ping-pong balls from behind the tape line. Sink one in cup A, B or C and you may lift that cup: its digit is on the table underneath. Get all three, then put the cups back.','6 cups in a triangle at the end of a table, 3 of them marked A, B, C. A sticky note with a digit under each marked cup. 3 balls and a tape line about 2 m away.',0,['6 plastic cups','Ping-pong balls (a few spares)']],
+['Jenga pull','Living room','Pull out the 3 blocks marked A, B and C without knocking the tower over. Each one has a digit on its underside. Slide each block back into its gap, digit side down. Tower falls? Rebuild it, then carry on.','A Jenga tower. Write A, B, C on the side of 3 blocks in the middle layers and a digit on the underside of each.',0,['A Jenga set']],
 ['Medbay scan','A bedroom','Stand on the X and do 10 star jumps, counting out loud. The digits A, B and C lie on top of the wardrobe: you only see them at the top of a jump.','A tape X in front of a wardrobe or tall shelf. 3 cards lying flat on top, just above eye height.',1,[]],
-['Book walk','Corridor','Walk the taped route with a book on your head. Each turn has a face-down card A, B or C: squat and flip it without dropping the book. Drop it and you go back. Turn them face down again after.','A paperback and a tape route with 3 turns, one face-down card at each turn.',0,['A paperback book']],
-['Spoon run','Kitchen to lounge','Carry the 3 balls one at a time on a spoon from the tin to the bowl. Each ball shows its letter and digit: read it only once it’s in the bowl. Put them back in the tin by hand.','A spoon, a tin with a lid, a bowl about 5 m away. 3 ping-pong balls marked A, B, C with their digits.',0,['3 ping-pong balls','A spoon','A tin with a lid','A bowl']],
 ['Birthday portrait','Lounge','Draw the birthday girl in 30 seconds and sign it with your colour. Then lift the pad: the digits A, B and C are on the board underneath. Birthday girl: self-portrait.','A sketchpad on a clipboard or tray and a pen. A card with the 3 digits under the pad. She keeps the pad after.',0,['Sketchpad','Pens','Clipboard or tray']]
 ];
 const ALWAYS=['Waterproof marker','Painter’s tape','Index cards or sticky notes','Glow sticks or wristbands in each player’s colour','A Bluetooth speaker for the Ship Computer (optional, for the announcer)'];
@@ -2681,7 +2681,7 @@ const ordTxt=(g,s,t)=>ord(g,s,t).map(i=>'ABC'[i]).join(' → ');
 const pieceDigits=key=>TASKS.map((_,i)=>shuffle([0,1,2,3,4,5,6,7,8,9],rng(key*1009+i*97+5)).slice(0,3));
 
 function defHub(){return{v:V,phase:'setup',view:"setup",step:1,names:['Maya','Jordan','Priya','Leo','Sam','Ava'],sample:true,bday:0,
-set:{...ROLELESS,sil:true,tpp:4,cd:0,mask:1023,disc:90,vtime:30,bar:'meet',em:1,reactor:45,dbl:true,voice:true},key:1000+Math.floor(Math.random()*9000)}}
+set:{...ROLELESS,sil:true,tpp:4,cd:0,mask:511,disc:90,vtime:30,bar:'meet',em:1,reactor:45,dbl:true,voice:true},key:1000+Math.floor(Math.random()*9000)}}
 
 let mode='home',H=defHub(),P={},D=null,SD=[],PG=null,PD=null;
 const U={modal:null,splash:null,tools:0,tab:'role',hold:0,last:0,err:'',code:'',endArm:0,leaveArm:0,seen:{},pm:null,lastMeet:null,lastVis:null,lastPhase:null};
@@ -2715,15 +2715,15 @@ function seq(list,done){let i=0;const nx=()=>{if(i>=list.length){U.splash=null;r
 
 // ---------- online link ----------
 // When this page is hosted on its own website, phones and the Ship Computer talk through two free public
-// message servers at once (so one being down doesn't matter). Inside claude.ai these are blocked and the
+// message servers at once (so one being down or blocked doesn't matter). Inside claude.ai these are blocked and the
 // game simply runs offline, with uploads on the Ship Computer.
 const QS=new URLSearchParams(location.search);
-const BROKERS=QS.get('broker')?[QS.get('broker')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const NET={conns:[],up:0,topic:null,role:null,seen:new Set(),lastTs:0,off:0,hello:0};
+const BROKERS=QS.get('broker')?[QS.get('broker')]:['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const NET={conns:[],up:0,topic:null,role:null,seen:new Set(),lastTs:0,off:0,hello:0,t0:0};
 let NS=null;
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const netTopic=code=>'sushouse-v1/'+String(code).replace(/[^A-Z0-9]/gi,'').toUpperCase();
-function netStart(code,role,seat){if(typeof mqtt==='undefined'||!mqtt.connect)return;const t=netTopic(code);if(NET.topic===t&&NET.role===role)return;netStop();NET.topic=t;NET.role=role;NET.lastTs=0;
+function netStart(code,role,seat){if(typeof mqtt==='undefined'||!mqtt.connect)return;const t=netTopic(code);if(NET.topic===t&&NET.role===role)return;netStop();NET.topic=t;NET.role=role;NET.lastTs=0;NET.t0=Date.now();setTimeout(()=>{if(NET.topic===t&&!NET.up)render()},9500);
 BROKERS.forEach(url=>{let c;try{c=mqtt.connect(url,{clientId:'sh'+rid(),keepalive:30,reconnectPeriod:3000,connectTimeout:10000,clean:true})}catch(e){return}
 c.on('connect',()=>{c._ok=true;netCount();try{c.subscribe(role==='hub'?[t+'/in']:[t+'/state',t+'/out/'+seat],{qos:1})}catch(e){}if(role==='hub')pubState(true);else netSend({t:'hello'})});
 ['close','offline','end'].forEach(ev=>c.on(ev,()=>{c._ok=false;netCount()}));c.on('error',()=>{});
@@ -2763,20 +2763,24 @@ render()}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 const online=()=>mode==='player'&&NET.up>0&&NS&&String(NS.code).replace(/-/g,'')===String(P.code).replace(/-/g,'').toUpperCase();
 
+// linked: talking to the Ship Computer; server: connected, Ship Computer not heard yet; connecting; fail; off: this copy can't link
+function netStatus(){if(typeof mqtt==='undefined'||!NET.topic)return 'off';if(NET.up>0)return NET.role==='hub'||online()?'linked':'server';return Date.now()-NET.t0>9000?'fail':'connecting'}
+
 // ---------- rules ----------
 const RULES=[
-['Roles','Crewmates do tasks. The impostor fakes tasks, kills, sabotages and blackmails. Sheriff: crew with one shot a round. Engineer: crew who can use the vents. Jester: wins by getting voted out. Executioner: wins by getting their target voted out.'],
-['Tasks earn codes','Every station hides 3 digits on pieces marked A, B and C, and you only see them by doing the task. Your phone gives you your own order, like B → A → C, so your code is different from everyone else’s. At the Ship Computer tap Upload task, your colour, then your code. Ghosts keep doing tasks and they still count.'],
-['Visual tasks','Duck rescue, Cup pyramid and Medbay scan are visual. When a crewmate uploads one, the Ship Computer celebrates out loud. An impostor’s upload never does. Watch someone upload a visual task to clear them.'],
-['How you die','The impostor taps you twice on the shoulder and whispers “you’re dead”. Count to 5 in your head, then sit down right there and go silent. Tap “I’ve been killed” on your phone and lay it face-up next to you: it shows DEAD BODY in your colour.'],
-['Bodies and meetings','Find a body? Shout “Body!” and post in the group chat. Everyone goes to the Ship Computer, dead players too, silently. Each player gets one emergency meeting, pressed on the Ship Computer. Talk, then count down and point. Most fingers is out. A tie means nobody goes.'],
-['Ghosts','After the meeting where your body is found, tap “I’m a ghost now”. Keep doing tasks, they count. No talking, no pointing, no hints.'],
-['Blackmail','Once a round the impostor can blackmail someone with a secret code. At the next meeting the Ship Computer marks them with an M: they keep a hand over their mouth and can’t say a word, but they can still vote. Never the same person twice in a row.'],
-['Vents','Before game 1, pick 1 or 2 secret shortcuts: a back staircase, a second door. Only the impostor and the Engineer may use them. See someone vent and they’re either the impostor or the Engineer.'],
-['Sabotage','The impostor uploads a sabotage code. 15 to 40 seconds later the reactor alarm goes off and two people must hold both hand scanners together for 3 seconds. Once a round the impostor may also switch off the lights in one room, never the pool hall.'],
-['Winning','Crew: task bar full, or every impostor out. Impostor: as many impostors as everyone else left alive, or the reactor melts down. With 1 impostor and 6 players that’s 4 people gone, from kills and wrong votes. Jester and Executioner win on their own.'],
-['Pool rules','No kills in the water, on the pool edge or on the stairs. Walk on the pool deck. Killed near the pool? Step away from the edge before you sit. Nobody swims alone during a game.'],
-['Every new round','When round 1 starts and after every meeting, everyone taps New round on their phone’s Tools tab. That restarts the impostor’s kill cooldown.']
+['1. Get in','The Ship Computer (a laptop in the meeting room) creates the game and shows a QR code. Everyone scans it and picks their colour. Then, somewhere private, hold the Role tab to see your secret role.'],
+['2. Spread out and do tasks','The Ship Computer counts down and everyone scatters. Your Tasks tab lists your stations and your reading order, like B → A → C. At each station, do the task and read pieces A, B and C. Then tap Upload a code and type the 3 digits in your order. The right code adds to the crew’s task bar.'],
+['3. The impostor hunts','The impostor pretends to do tasks. To kill, they tap you twice on the shoulder and whisper “you’re dead”. Then they wait out a cooldown before the next kill. They can also set off the reactor alarm or blackmail someone from the secret powers in their Role tab.'],
+['4. If you’re killed','Count to 5 in your head, sit down right there and go silent. Open the Me tab and tap I’ve been killed. Your phone turns into a DEAD BODY sign in your colour: lay it face-up next to you.'],
+['5. Find a body','Tap Report a body on your phone and pick whose it is. Every phone buzzes and everyone goes to the meeting room. Anyone alive can also hit the red Emergency button on the Ship Computer, once per game.'],
+['6. The meeting','The host taps who died. Then you talk for 90 seconds. A blackmailed player keeps a hand over their mouth. Everyone alive votes on their phone, in secret. Most votes gets thrown in the pool, and the Ship Computer reveals whether they were the impostor. A tie means nobody goes.'],
+['7. Next round','A new round starts by itself and the impostor’s cooldown resets. Dead players are ghosts now: they keep doing tasks, which still count, but they can’t talk or vote.'],
+['8. How it ends','The crew wins if the task bar fills or the impostor gets voted out. The impostor wins if there are as many impostors as everyone else alive, or if the reactor melts down. The Jester and Executioner win on their own (see roles).'],
+['Roles','Crewmate: tasks and votes. Impostor: kills, fakes tasks, sabotages, blackmails. Sheriff: crew with one shot a round. Tap someone and say “Sheriff”, and they show you their Me tab: hit the impostor and they’re out, miss and you’re out. Engineer: crew who can use vents. Jester: wins by getting voted out. Executioner: wins by getting one target voted out.'],
+['Visual tasks','Duck rescue, Cup pyramid and Medbay scan are visual. When a crewmate uploads one, every phone pops up and the Ship Computer celebrates. An impostor’s upload never does. So if you watch someone upload a visual task and nothing pops up, they’re faking.'],
+['Blackmail and sabotage','Blackmail: once a round, the impostor uploads a secret code for one person. At the next meeting that person gets an M and can’t talk. Reactor: the impostor uploads the sabotage code. 15 to 40 seconds later every phone alarms, and two people must hold both hand scanners on the Ship Computer for 3 seconds. Lights: once a round the impostor may switch off one room’s lights, never the pool hall.'],
+['Vents','Before game 1, pick 1 or 2 secret shortcuts: a back staircase, a second door. Only the impostor and the Engineer may use them.'],
+['Pool rules','No kills in the water, on the pool edge or on the stairs. Walk on the pool deck. Killed near the pool? Step away from the edge before you sit. Nobody swims alone during a game.']
 ];
 const rules=()=>`<div class="rules">${RULES.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
 const THEMES=[['mid','Midnight','#0b0c12','#ff3b4e'],['pool','Pool party','#ffffff','#0a9fc2'],['party','Hot pink','#3a1a43','#ff4fa3']];
@@ -2787,8 +2791,9 @@ const applyTheme=()=>{document.body.dataset.th=TH==='mid'?'':TH};
 const LOGO=`<div class="brand"><svg viewBox="-10 -10 140 150" role="img" aria-label="Sus House logo"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 62%,#000)"/></linearGradient></defs><rect x="-6" y="2" width="132" height="132" rx="36" style="fill:color-mix(in srgb,var(--acc) 30%,#000)"/><rect x="-6" y="-6" width="132" height="132" rx="36" fill="#fff"/><rect width="120" height="120" rx="30" fill="url(#lgo)"/><path d="M79 41 V25 H88 V49" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M60 26 L94 54 V92 Q94 98 88 98 H32 Q26 98 26 92 V54 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g style="fill:color-mix(in srgb,var(--acc) 40%,#14060a)"><path d="M37 60 H57 A10 10 0 0 1 37 60 Z"/><path d="M63 60 H83 A10 10 0 0 1 63 60 Z"/><path d="M53 98 V90 a7 7 0 0 1 14 0 V98 Z"/></g><g class="pup" fill="#fff"><circle cx="53" cy="64" r="3.2"/><circle cx="79" cy="64" r="3.2"/></g></svg><div class="wm">Sus <span>House<svg class="sq" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 14 2, 22 2, 31 8 S 50 14, 60 7 S 80 1, 90 8 S 108 13, 117 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></div></div>`;
 
 function hdr(){const showBd=mode==='hub'&&H.bday>=0&&H.names[H.bday]!==undefined;
-const netOn=NET.topic&&NET.up>0,showNet=NET.topic||(mode==='hub'&&H.phase!=='setup'&&!U.page)||(mode==='player'&&P.seat!=null&&!U.page);
-return `<span class="logo">Sus House</span>${showBd?`<span class="bd">Happy birthday, ${esc(nm(H.bday))}</span>`:''}<span class="sp"></span>${showNet?`<span class="net${netOn?' on':''}">${netOn?'Phones linked':'Offline'}</span>`:''}${mode!=='home'||U.page?'<button class="btn ghost sm" data-act="mode" data-m="home">Menu</button>':''}`}
+const st=netStatus(),showNet=st!=='off'||(mode==='hub'&&H.phase!=='setup'&&!U.page)||(mode==='player'&&P.seat!=null&&!U.page);
+const PILL={linked:mode==='hub'?'Online':'Linked',server:'Waiting for Ship Computer',connecting:'Connecting…',fail:'Can’t connect',off:'Offline'};
+return `<span class="logo">Sus House</span>${showBd?`<span class="bd">Happy birthday, ${esc(nm(H.bday))}</span>`:''}<span class="sp"></span>${showNet?`<span class="net${st==='linked'?' on':''}">${PILL[st]}</span>`:''}${mode!=='home'||U.page?'<button class="btn ghost sm" data-act="mode" data-m="home">Menu</button>':''}`}
 function vHome(){if(U.page==='rules')return `<div class="wrap"><div class="head"><p class="eyebrow">How to play</p><h1>The rules, in plain words</h1></div><div class="card">${rules()}</div><button class="btn full" data-act="page" data-p="">Back</button></div>`;
 const live=H.phase==='play'||H.phase==='meet';return `<div class="wrap gap-lg" style="padding-top:40px">${LOGO}
 <div class="list">
@@ -2862,7 +2867,7 @@ function vLobby(){return `<div class="wrap cen gap-lg">
 <div class="head cen"><p class="eyebrow">Game code</p><div class="code">${H.code}</div><p class="lead">${NET.up?'Scan with your phone camera, or open this site and type the code. Then pick your colour.':'On your phone, open this page, tap <b>I’m a player</b>, type the code and pick your colour.'}</p></div>
 ${NET.up?`<div class="qr" aria-label="QR code to join">${qrSvg(joinUrl())}</div><button class="btn ghost sm" data-act="copyjoin">Copy join link for the group chat</button>`:''}
 <div class="chips">${seats().map(s=>`<span class="chip">${dot(s)}${COLORS[s][0]}: ${esc(nm(s))}${linked(s)?' <span class="ok">linked</span>':''}</span>`).join('')}</div>
-${NET.up?`<p class="sm">${seats().filter(linked).length} of ${H.g.n} phones linked.</p>`:'<p class="sm">Offline: phones still work, but uploads happen on this screen.</p>'}
+${NET.up?`<p class="sm">${seats().filter(linked).length} of ${H.g.n} phones linked.</p>`:`<div class="card" style="width:min(560px,100%);text-align:left"><h3>${netStatus()==='connecting'?'Connecting to the game server…':'Phones can’t link right now'}</h3><p class="mut">${netStatus()==='off'?'This copy can’t link phones: open your own site (saljonubi.github.io/sus-house) instead.':netStatus()==='connecting'?'This takes a few seconds.':'This network may be blocking it. Try another Wi-Fi or a phone hotspot for this laptop. You can still play: players upload their codes on this screen.'}</p></div>`}
 <p class="sm">Before you start: walk everyone past the stations, show them the vents, and hand out the colour wristbands.</p>
 <div class="list" style="width:min(460px,100%)"><button class="btn pri full" data-act="go">Everyone’s in: start round 1</button>
 <div class="row2"><button class="btn ghost" data-act="cards">Station set-up</button><button class="btn ghost" data-act="tosetup">Change setup</button></div></div></div>`}
@@ -3022,7 +3027,7 @@ function vBody(){const s=P.seat;return `<div class="wrap"><div class="corpse" st
 <p>Lay this phone face-up next to you. Stay silent until someone finds you. If the screen goes dark, tap it.</p></div>
 <button class="btn pri full" data-act="ghost">A meeting was called: I’m a ghost now</button>
 <button class="lnk" data-act="dead">Undo, I’m not dead</button></div>`}
-function nav(t){return `<nav class="nav" role="tablist">${[['tasks','Tasks'],['role','Role'],['tools','Tools']].map(([k,l])=>`<button class="${t===k?'on':''}" role="tab" aria-selected="${t===k}" data-act="tab" data-t="${k}">${l}</button>`).join('')}</nav>`}
+function nav(t){return `<nav class="nav" role="tablist">${[['tasks','Tasks'],['role','Role'],['me','Me']].map(([k,l])=>`<button class="${t===k?'on':''}" role="tab" aria-selected="${t===k}" data-act="tab" data-t="${k}">${l}</button>`).join('')}</nav>`}
 const pname=i=>NS&&NS.names&&NS.names[i]?esc(NS.names[i]):COLORS[i][0];
 function miniBar(){const tot=NS.total||0,sh=NS.shown||0,pct=tot?Math.round(sh/tot*100):0;
 return `<div class="mini-bar"><div class="top2"><b>${pct}%</b><span class="sm">crew tasks · ${sh} of ${tot}${NS.live?'':' · updates at meetings'}</span></div><div class="rope" aria-hidden="true">${Array.from({length:tot},(_,i)=>`<i class="fl${i<sh?' on':''}"></i>`).join('')}</div></div>`}
@@ -3058,16 +3063,32 @@ if(m.res==='closed')return box2('Uploads are paused','<p class="lead">You can up
 if(m.res==='timeout')return box2('No answer','<p class="lead">The Ship Computer didn’t reply. Try again, or upload on the Ship Computer itself.</p><div class="row2"><button class="btn pri" data-act="pretry">Try again</button></div>','bad');
 if(m.vis>=0)return box2(`${TASKS[m.vis][0]} complete`,'<p style="font-size:20px;font-weight:600">Visual task confirmed. Everyone’s phone just showed it.</p>','vis');
 return box2('Upload complete','<p class="lead">Nice. Back to your tasks.</p>')}
+function linkCard(){const st=netStatus();if(st==='linked')return '';
+const T={server:['Waiting for the Ship Computer','Your phone is connected. Make sure the laptop has the site open and the game created. Until it shows up, upload codes on the Ship Computer.'],
+connecting:['Connecting…','Linking your phone to the game. This takes a few seconds.'],
+fail:['Can’t reach the game','This Wi-Fi may be blocking it. Turn Wi-Fi off to use mobile data, then reopen the link. Meanwhile, upload codes on the Ship Computer.'],
+off:['Phones aren’t linked here','Open the game from your own site (saljonubi.github.io/sus-house) to upload on your phone. Here, upload codes on the Ship Computer.']}[st];
+return `<div class="card"><h3>${T[0]}</h3><p class="mut">${T[1]}</p></div>`}
+function powers(r,s,on){let h='';
+if(r==='crew')h+=`<div class="card"><h2>No powers</h2><p class="mut">You’re a crewmate. Do your tasks, report bodies, and vote smart. Watch who uploads visual tasks.</p></div>`;
+if(r==='imp'){h+=`<div class="card"><h2>Kill</h2><div class="cd" id="cd"><i id="cdi"></i><span id="cdt">…</span></div><button class="btn pri full" data-act="kill">I just killed someone</button><p class="sm">When it says Kill ready: two taps on someone’s shoulder and a whisper, “you’re dead”. Tap the button so the cooldown restarts. Never in or beside the pool, never on the stairs. Use the vents to escape.</p></div>
+<div class="card"><h2>Reactor sabotage</h2><p class="mut">Upload <b style="color:var(--ink)">${PD.sab}</b> like a normal code${on?'':' at the Ship Computer'}. 15 to 40 seconds later every phone alarms and two people have to fix it at the Ship Computer, or you win. Once per round.</p></div>`;
+if(PG.sil)h+=`<div class="card"><h2>Blackmail</h2><p class="mut">Upload someone’s code like a task. At the next meeting they get an M and can’t talk. Once per round, never the same person twice in a row.</p><div class="sil">${PD.roles.map((x,i)=>i===s?'':`<span class="chip">${dot(i)}${on?pname(i):COLORS[i][0]} <b>${PD.sil[i]}</b></span>`).join('')}</div></div>`}
+if(r==='sheriff')h+=`<div class="card"><h2>Your shot</h2><p class="mut">Once per round, tap someone’s shoulder and say “Sheriff”. They open their Me tab and show you. ${P.shot?'Used this round. It comes back next round.':'Loaded.'}</p><button class="btn ${P.shot?'ghost':'pri'} full" data-act="shot">${P.shot?'Undo':'I used my shot'}</button></div>`;
+if(r==='engineer')h+=`<div class="card"><h2>Vents</h2><p class="mut">You can use the vents like the impostor. If someone sees you vent they’ll suspect you: explain, or keep them guessing.</p></div>`;
+if(r==='jester')h+=`<div class="card"><h2>Be sus</h2><p class="mut">Hang around bodies, fumble your alibi, vote strangely. Getting thrown in the pool is a win. Getting killed is a loss.</p></div>`;
+if(r==='exe'&&PD.exeT>=0)h+=`<div class="card"><h2>Your target: ${on?pname(PD.exeT):COLORS[PD.exeT][0]}</h2><p class="mut">Build a case against them: say you saw them near a body. If they die another way, you become a Jester.</p></div>`;
+return h}
 function vMain(){const s=P.seat,r=PD.roles[s],R=ROLES[r],fake=!TASKROLE(r),t=U.tab,on=online();
 if(on&&NS.phase==='meet')return vPMeet();
 if(on&&NS.phase==='over')return vPOver();
 if(P.dead&&!P.ghost)return vBody();
-let h=`<div class="wrap"><div class="me">${dot(s)}<div><b>You’re ${COLORS[s][0]}</b><span class="sm">${on?pname(s)+' · ':''}${t==='tasks'?'Your tasks':t==='role'?'Your secret role':'Your tools'}</span></div></div>
+let h=`<div class="wrap"><div class="me">${dot(s)}<div><b>You’re ${COLORS[s][0]}</b><span class="sm">${on?pname(s)+' · ':''}${t==='tasks'?'Your tasks':t==='role'?'Your secret role':'If something happens to you'}</span></div></div>
 ${P.dead?'<div class="gnote">You’re a ghost. Keep doing your tasks: no talking, no pointing, no hints.</div>':''}
-${on&&NS.phase==='lobby'?'<div class="gnote">You’re in. Look at your role, then wait for the host to start round 1.</div>':''}`;
+${on&&NS.phase==='lobby'?'<div class="gnote">You’re in. Check your role, then wait for the host to start round 1.</div>':''}`;
 if(t==='tasks'){const n=PD.tasks[s].filter(x=>P.done.includes(x)).length;
-if(on&&NS.phase==='play'){h+=miniBar()+`<div class="row2"><button class="btn alt" data-act="pup">Upload a code</button>${P.dead?'':'<button class="btn pri" data-act="prep">Report a body</button>'}</div>`}
-h+=`<p class="sm">${n} of ${PD.tasks[s].length} done. ${on?'Upload each code right here on your phone.':`Upload each code at the Ship Computer under ${COLORS[s][0]}.`}</p>
+if(on){if(NS.phase==='play')h+=miniBar()+`<div class="row2"><button class="btn alt" data-act="pup">Upload a code</button>${P.dead?'':'<button class="btn pri" data-act="prep">Report a body</button>'}</div>`}else h+=linkCard();
+h+=`<p class="sm">${n} of ${PD.tasks[s].length} done${on?'':`. Upload on the Ship Computer under ${COLORS[s][0]}`}.</p>
 <div class="list">${PD.tasks[s].map(x=>{const d=P.done.includes(x);return `<label class="task${d?' dn':''}"><span class="sn">${x+1}</span><span class="tt"><h3>${TASKS[x][0]}${TASKS[x][4]?'<span class="vb">Visual</span>':''}</h3><span class="where">${TASKS[x][1]}</span></span><input class="chk" type="checkbox" data-done="${x}"${d?' checked':''} aria-label="Mark ${TASKS[x][0]} done"><span class="ord">Your order <b>${ordTxt(PG,s,x)}</b></span><p class="desc">${TASKS[x][2]}</p></label>`}).join('')}</div>
 <div class="card"><h3>How your code works</h3><p class="mut">Read pieces A, B and C at the station, then put the digits in your order. If A is 4, B is 7 and C is 1, the order B → A → C makes your code 741.</p></div>`}
 else if(t==='role'){const mates=PD.roles.map((x,i)=>x==='imp'&&i!==s?COLORS[i][0]:null).filter(Boolean);
@@ -3075,27 +3096,22 @@ let extra='';
 if(r==='imp'&&mates.length)extra+=PG.chaos?'<p class="xtra">There’s another impostor, and you don’t know who. Careful who you kill.</p>':`<p class="xtra">Your partner: ${mates.join(', ')}</p>`;
 if(r==='exe'&&PD.exeT>=0)extra+=`<p class="xtra">Your target: ${COLORS[PD.exeT][0]}${on?` (${pname(PD.exeT)})`:''}</p>`;
 h+=`<div class="reveal" data-hold style="--rc:${R.c};--ri:${R.i}"><div class="cov"><div class="fing" aria-hidden="true"></div><b class="d">Hold to see your role</b><p class="sm">Cover the screen. Let go to hide it.</p></div>
-<div class="sec"><p style="font-weight:600">You are the</p><div class="rt">${R.t}</div><p>${R.d}</p>${extra}${fake?'<p class="xtra">Your task list is fake.</p>':''}</div></div>`}
-else if(!(U.tools>Date.now()))h+=`<div class="card cen"><p class="lead">Tools look different for each role, so open them where nobody can see your screen.</p><button class="btn pri full" data-act="tools">Open tools for 20 seconds</button></div>`;
-else{h+=`<div class="card"><h2>New round</h2><p class="mut">${on?'Happens by itself while your phone is linked. Use this only if it didn’t.':'Tap when round 1 starts and after every meeting.'}</p><button class="btn ${on?'ghost':'alt'} full" data-act="round">New round started</button></div>`;
-if(r==='imp'){h+=`<div class="card"><h2>Kill cooldown</h2><div class="cd" id="cd"><i id="cdi"></i><span id="cdt">…</span></div><button class="btn pri full" data-act="kill">I just killed someone</button><p class="sm">Two taps on the shoulder and a whisper. Never in or beside the pool, never on the stairs. Use the vents to get away.</p></div>
-<div class="card"><h2>Sabotage</h2><p class="mut">${on?'Upload':'At the Ship Computer, upload'} <b style="color:var(--ink)">${PD.sab}</b> like a normal code. The reactor alarm goes off 15 to 40 seconds later, so walk away. Once per round. You may also switch off the lights in one room per round, never the pool hall.</p></div>`;
-if(PG.sil)h+=`<div class="card"><h2>Blackmail</h2><p class="mut">Once per round, never the same person twice in a row. Upload their code like a task. At the next meeting they’re marked M and can’t talk.</p><div class="sil">${PD.roles.map((x,i)=>i===s?'':`<span class="chip">${dot(i)}${on?pname(i):COLORS[i][0]} <b>${PD.sil[i]}</b></span>`).join('')}</div></div>`}
-if(r==='sheriff')h+=`<div class="card"><h2>Your shot</h2><p class="mut">${P.shot?'Used this round. It comes back next round.':'Loaded. One shot per round.'}</p><button class="btn ${P.shot?'ghost':'pri'} full" data-act="shot">${P.shot?'Undo':'I used my shot'}</button></div>`;
-if(r==='engineer')h+=`<div class="card"><h2>Vents</h2><p class="mut">You can use the vents like the impostor. If someone saw you vent, they’ll be suspicious: decide whether to explain or keep them guessing.</p></div>`;
-if(r==='jester')h+=`<div class="card"><h2>Jester tip</h2><p class="mut">Hang around bodies, fumble your alibi, vote strangely. Getting thrown in the pool is a win. Getting killed is a loss.</p></div>`;
-if(r==='exe'&&PD.exeT>=0)h+=`<div class="card"><h2>Your target: ${on?pname(PD.exeT):COLORS[PD.exeT][0]}</h2><p class="mut">Build a case against them. Say you saw them near a body. If they die another way, you become a Jester.</p></div>`;
-h+=`<div class="card"><h2>Got hit?</h2><button class="btn pri full" data-act="dead">I’ve been killed</button>
-<p class="sm">Shot by the Sheriff? Hold below and show them.</p>
-<div class="reveal mini" data-hold style="--rc:${r==='imp'?'#ff3347':'#ffc53d'};--ri:${r==='imp'?'#fff':'#03222f'}"><div class="cov"><b>Hold: the Sheriff shot me</b></div><div class="sec"><div class="d" style="font-size:44px">${r==='imp'?'Good shot':'Wrong call'}</div><p>${r==='imp'?'I was an impostor. I’m out.':'I’m not an impostor. The Sheriff is out.'}</p></div></div></div>`}
-return h+`<button class="lnk" data-act="leave">${U.leaveArm>Date.now()?'Tap again to leave':'Leave this game'}</button></div>${nav(t)}`}
+<div class="sec"><p style="font-weight:600">You are the</p><div class="rt">${R.t}</div><p>${R.d}</p>${extra}${fake?'<p class="xtra">Your task list is fake.</p>':''}</div></div>`;
+if(!(U.tools>Date.now()))h+=`<div class="card cen"><h2>Secret powers</h2><p class="mut">Everyone has this button, so it gives nothing away. Open it where nobody can see your screen.</p><button class="btn pri full" data-act="tools">Show for 20 seconds</button></div>`;
+else h+=powers(r,s,on)}
+else{h+=`<div class="card"><h2>Killed?</h2><p class="mut">Someone tapped your shoulder twice and whispered “you’re dead”? Count to 5, sit down where you are, go silent, then tap this and lay your phone face-up next to you.</p><button class="btn pri full" data-act="dead">I’ve been killed</button></div>
+<div class="card"><h2>Shot by the Sheriff?</h2><p class="mut">Hold the box below and show it to the Sheriff. It tells them who’s out.</p>
+<div class="reveal mini" data-hold style="--rc:${r==='imp'?'#ff3347':'#ffc53d'};--ri:${r==='imp'?'#fff':'#03222f'}"><div class="cov"><b>Hold: the Sheriff shot me</b></div><div class="sec"><div class="d" style="font-size:44px">${r==='imp'?'Good shot':'Wrong call'}</div><p>${r==='imp'?'I was an impostor. I’m out.':'I’m not an impostor. The Sheriff is out.'}</p></div></div></div>
+<div class="card"><h2>New round</h2><p class="mut">${on?'Happens by itself while your phone is linked. Only tap this if it didn’t.':'Tap when round 1 starts and after every meeting. It restarts the impostor’s kill timer.'}</p><button class="btn ${on?'ghost':'alt'} full" data-act="round">New round started</button></div>
+<div class="row2"><button class="btn ghost" data-act="page" data-p="rules">How to play</button><button class="btn ghost" data-act="leave">${U.leaveArm>Date.now()?'Tap again to leave':'Leave this game'}</button></div>`}
+return h+`</div>${nav(t)}`}
 function vPlayer(){if(U.page==='rules')return vHome();if(!P.code||!PG)return vJoin();if(P.seat==null||P.seat>=PG.n)return vPick();return vMain()}
 function updCool(now){const cd=CDS[PG.cd]*1000,left=P.cdFrom?cd-(now-P.cdFrom):null;
 if(left!==null&&left<=0&&!P.buzz){P.buzz=true;save();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
 const t=$('#cdt');if(!t)return;const box=$('#cd'),bar=$('#cdi');
-if(left===null){t.textContent='Starts at New round';bar.style.width='100%';box.classList.remove('ready')}
-else if(left<=0){t.textContent='Kill ready';bar.style.width='0';box.classList.add('ready')}
-else{t.textContent=fmt(left);bar.style.width=(left/cd*100)+'%';box.classList.remove('ready')}}
+if(left===null){t.textContent='Waits for round 1';bar.style.width='100%';box.classList.remove('ready');box.classList.add('wait')}
+else if(left<=0){box.classList.remove('wait');t.textContent='Kill ready';bar.style.width='0';box.classList.add('ready')}
+else{box.classList.remove('wait');t.textContent=fmt(left);bar.style.width=(left/cd*100)+'%';box.classList.remove('ready')}}
 const isImpPhone=()=>mode==='player'&&PG&&PD&&P.seat!=null&&P.seat<PG.n&&PD.roles[P.seat]==='imp';
 
 function render(){document.body.dataset.mode=mode;applyTheme();const pm=mode==='player'&&!U.page&&PG&&P.seat!=null&&P.seat<PG.n&&!(P.dead&&!P.ghost)&&!(online()&&(NS.phase==='meet'||NS.phase==='over'));document.body.classList.toggle('ph',!!pm);hd.innerHTML=hdr();app.innerHTML=mode==='hub'&&!U.page?vHub():mode==='player'?vPlayer():vHome();renderOv();if(isImpPhone())updCool(Date.now());syncNet()}
@@ -3205,7 +3221,7 @@ if(mode==='hub'&&H.phase==='meet'&&H.meet&&H.meet.step==='talk'&&now>=H.meet.end
 document.querySelectorAll('[data-end]').forEach(el=>{el.textContent=fmt(+el.dataset.end-now)});
 if(U.endArm&&now>U.endArm){U.endArm=0;render()}
 if(U.leaveArm&&now>U.leaveArm){U.leaveArm=0;render()}
-if(mode==='player'&&PD&&P.seat!=null&&P.seat<PG.n){if(U.tools&&now>U.tools){U.tools=0;if(U.tab==='tools')render()}}
+if(mode==='player'&&PD&&P.seat!=null&&P.seat<PG.n){if(U.tools&&now>U.tools){U.tools=0;if(U.tab==='role')render()}}
 if(isImpPhone())updCool(now);
 if(mode==='hub'&&H.phase==='meet'&&H.meet&&H.meet.step==='vote'&&H.meet.vend&&now>=H.meet.vend){H.meet.vend=0;if(Object.keys(H.meet.votes||{}).length)tally();else save()}
 if(NET.role&&NET.role!=='hub'&&NET.up&&now-NET.hello>25000){NET.hello=now;netSend({t:'hello'})}
