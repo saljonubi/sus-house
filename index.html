@@ -320,6 +320,18 @@ body.ph{padding-bottom:110px}
 .wcell img{width:100%;border-radius:10px;background:#fff;display:block}
 .wcell>span{display:inline-flex;align-items:center;gap:8px}
 .wcell .dot{width:14px;height:14px}
+.st2{display:flex;gap:14px;flex-wrap:wrap}.st2 .choice{flex:1 1 220px;width:auto}
+.jstage-wrap{max-width:1500px;margin:0 auto;padding:10px max(2vw,12px) 14px;display:grid;gap:8px}
+.jtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.jtop .sp{flex:1}
+.jt{font-weight:800;font-size:20px}
+.jcount{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.jbox{height:52px;border-radius:8px;box-shadow:0 0 0 1.5px var(--line)}
+.jstage{position:relative;height:calc(100dvh - 150px);min-height:420px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:18px;background:color-mix(in srgb,var(--s1) 70%,transparent)}
+.jframe{position:absolute;border:2px dashed var(--line);border-radius:6px;background:rgba(0,0,0,.18)}
+.jpc{position:absolute;cursor:grab;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.jpc.lift{cursor:grabbing;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.jpc.jin{cursor:default;filter:none;pointer-events:none}
+.jprev{margin:0 auto}.jfin{width:min(100%,520px)}
 </style>
 <header class="hd" id="hd"><span class="logo">Sus House</span></header>
 <main id="app"><div class="wrap"><p class="mut">Loading the game…</p></div></main>
@@ -2663,7 +2675,7 @@ const TASKS=[
 ['Crack the riddles','Downstairs wine room','Solve the 3 riddles on the card. Each answer is a single digit: riddle A gives piece A, riddle B gives piece B, riddle C gives piece C. Whisper your answers, don’t shout them.','Print the riddle card and hint card (print pack, Cards 2), or write these on a card. A: What comes next: O, T, T, F, F, S, S, E, … ? B: A snail is at the bottom of a 10-metre well. Every day it climbs 3 metres, every night it slides back 2. On which day does it get out? C: A girl has as many brothers as sisters, but each of her brothers has only half as many brothers as sisters. How many kids are in the family? The answers are fixed: A 9, B 8, C 7. Optional hint envelope (open it only after 10 squats): A, they’re first letters. B, watch the last day. C, try 4 girls.',0,['An envelope for the hints (optional)'],[9,8,7],null,10],
 ['Lockbox','Downstairs living area','The clue card has a 4-letter word in code. Crack the word, turn it into 4 numbers on a phone keypad, then dial them into the lockbox and open it with the button under the dials. Read the digit card inside and put it back. Shut the box and scramble the dials when you leave.','Your 4-dial lockbox comes set to 0000. Follow the reset steps in its leaflet to change the code to 2253, and test it twice with the box open before you shut it. Fold the digit card (print pack, Cards 2) small enough to fit inside, shut the box and scramble the dials. Hang it by its shackle on a door handle or railing. Clue card (print pack, Cards 2): “FDNH. Every letter has moved 3 places forward in the alphabet. Then dial the word on a phone keypad (ABC = 2, DEF = 3 and so on).” The answer is CAKE, which dials as 2253.',0,['A 4-dial lockbox (the one you ordered)'],null,null,11],
 ['Fix comms','Laundry room','The message card has 3 Morse code messages. Each spells a number word, like FOUR. Decode them with the letter key: message A gives piece A, and so on.','Print the letter key and message card (print pack, Cards 3). No printer? Use two index cards: copy the Morse letter key on one and messages A, B and C on the other. Station set-up shows exactly what to write.',0,['Two index cards'],null,'morse',12],
-['Birthday jigsaw','Upstairs seating nook','Put together the birthday photo. The digits for A, B and C are split across the pieces, so you can only read them once it’s finished. Break it up and put the pieces back in the box.','Print the jigsaw page from the print pack on card stock. The photo and the digits are already on it, with the digits split across the pieces. Cut around each of the 20 pieces and keep them in a small box.',0,['Card stock to print the jigsaw page on','Scissors and a small box'],null,null,13],
+['Birthday jigsaw','Upstairs seating nook','Go to the jigsaw laptop in the upstairs nook and fit all 20 pieces of the birthday photo together. Pieces click in when they’re in the right spot. When the last one goes in, the laptop shows the digits for A, B and C.','A second spare laptop, plugged in. Open the Sus House site on it, choose Jigsaw station and pick the birthday photo once. The photo stays on that laptop only and never goes online. The puzzle reshuffles itself for the next player.',0,['A second spare laptop (a mouse makes it easier)'],null,null,13],
 ['Trick shots','Basketball court, outside','Score a basket from each of the 3 chalk spots marked A, B and C. Each spot has a cone with a note underneath: you may lift the cone and flip the note only once you’ve scored from that spot. Put the notes back face down and the cones on top before you go.','Mark 3 spots on the court with chalk or tape: A close, B mid-range, C far. Put that spot’s note (print pack, Cards 3) face down under a cone on each spot, with a small stone on the note so it can’t blow away. Leave a basketball by the hoop.',1,['Sidewalk chalk or tape','3 small cones (or upside-down cups)','A basketball (check if the house has one)'],null,null,14]
 ];
 const PORTRAIT=TASKS.findIndex(t=>t[0]==='Birthday portrait');
@@ -2829,7 +2841,7 @@ const RULES=[
 ['Roles','Crewmate: tasks and votes. Impostor: kills, fakes tasks, sabotages, blackmails. Sheriff: crew with one shot a round. Tap someone and say “Sheriff”, and they show you their Me tab: hit the impostor and they’re out, miss and you’re out. Engineer: crew who can use vents. Jester: wins by getting voted out. Executioner: wins by getting one target voted out.'],
 ['Visual tasks','Duck rescue, Laser maze and Trick shots are visual. When a crewmate uploads one, every phone pops up and the Ship Computer celebrates. An impostor’s upload never does. So if you watch someone upload a visual task and nothing pops up, they’re faking.'],
 ['Blackmail and sabotage','Blackmail: once a round, the impostor uploads a secret code for one person. At the next meeting that person gets an M and can’t talk. Reactor: the impostor uploads the sabotage code. 15 to 40 seconds later every phone alarms, and two people must hold both hand scanners on the Ship Computer for 3 seconds. Lights: once a round the impostor may switch off the lights in the downstairs lounge or playroom, nowhere else.'],
-['Reset every station','Put everything back the way you found it before you leave: ducks in the pool, notes face down under their cups and cones, laser flaps down, lockbox shut with the dials scrambled, jigsaw broken up, lights on. A station left un-reset gives away free codes. Find one like that and whoever was there last is very sus.'],
+['Reset every station','Put everything back the way you found it before you leave: ducks in the pool, notes face down under their cups and cones, laser flaps down, lockbox shut with the dials scrambled, lights on. A station left un-reset gives away free codes. Find one like that and whoever was there last is very sus.'],
 ['Vents','Before game 1, pick 1 or 2 secret shortcuts: a back staircase, a second door. Only the impostor and the Engineer may use them.'],
 ['House rules','Outside, only the deck and the basketball court are in play, and only in daylight. Off limits: the sauna, the dock and the path to the bay, the playground, and everyone’s bedrooms. No kills in the water, on the pool edge, on any stairs (deck steps too), in the wine room or by the fireplace. Walk on the pool deck. Killed near the pool? Step away from the edge before you sit. Nobody swims during a game. Painter’s tape only, and everything comes down after.'],
 ];
@@ -2841,7 +2853,7 @@ const applyTheme=()=>{document.body.dataset.th=TH==='mid'?'':TH};
 // ---------- header + home ----------
 const LOGO=`<div class="brand"><svg viewBox="-10 -10 140 150" role="img" aria-label="Sus House logo"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 62%,#000)"/></linearGradient></defs><rect x="-6" y="2" width="132" height="132" rx="36" style="fill:color-mix(in srgb,var(--acc) 30%,#000)"/><rect x="-6" y="-6" width="132" height="132" rx="36" fill="#fff"/><rect width="120" height="120" rx="30" fill="url(#lgo)"/><path d="M79 41 V25 H88 V49" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M60 26 L94 54 V92 Q94 98 88 98 H32 Q26 98 26 92 V54 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g style="fill:color-mix(in srgb,var(--acc) 40%,#14060a)"><path d="M37 60 H57 A10 10 0 0 1 37 60 Z"/><path d="M63 60 H83 A10 10 0 0 1 63 60 Z"/><path d="M53 98 V90 a7 7 0 0 1 14 0 V98 Z"/></g><g class="pup" fill="#fff"><circle cx="53" cy="64" r="3.2"/><circle cx="79" cy="64" r="3.2"/></g></svg><div class="wm">Sus <span>House<svg class="sq" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 14 2, 22 2, 31 8 S 50 14, 60 7 S 80 1, 90 8 S 108 13, 117 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></div></div>`;
 
-function hdr(){const bdS=mode==='hub'?bdText():mode==='draw'?(DS.bdn||''):'';const showBd=!!bdS;
+function hdr(){const bdS=mode==='hub'||mode==='jig'?bdText():mode==='draw'?(DS.bdn||''):'';const showBd=!!bdS;
 const st=netStatus(),showNet=st!=='off'||(mode==='hub'&&H.phase!=='setup'&&!U.page)||(mode==='player'&&P.seat!=null&&!U.page);
 const PILL={linked:mode==='hub'?'Online':'Linked',server:'Waiting for Ship Computer',connecting:'Connecting…',fail:'Can’t connect',off:'Offline'};
 return `<span class="logo">Sus House</span>${showBd?`<span class="bd">Happy birthday, ${esc(bdS)}</span>`:''}<span class="sp"></span>${showNet?`<span class="net${st==='linked'?' on':''}">${PILL[st]}</span>`:''}${mode!=='home'||U.page?'<button class="btn ghost sm" data-act="mode" data-m="home">Menu</button>':''}`}
@@ -2850,7 +2862,8 @@ const live=H.phase==='play'||H.phase==='meet';return `<div class="wrap gap-lg" s
 <div class="list">
 <button class="choice p" data-act="mode" data-m="player"><span><b>I’m a player</b><span>${P.code?'Back to my role and tasks':'Join with the game code'}</span></span></button>
 <button class="choice s" data-act="mode" data-m="hub"><span><b>Ship Computer</b><span>${live?'Back to the game in progress':'Set up the game on one laptop or tablet'}</span></span></button>
-<button class="choice s d" data-act="mode" data-m="draw"><span><b>Drawing station</b><span>For the Birthday portrait laptop</span></span></button>
+<div class="st2"><button class="choice s d" data-act="mode" data-m="draw"><span><b>Drawing station</b><span>Birthday portrait laptop</span></span></button>
+<button class="choice s d" data-act="mode" data-m="jig"><span><b>Jigsaw station</b><span>Birthday jigsaw laptop</span></span></button></div>
 </div>
 <div class="homefoot"><button class="lnk" data-act="page" data-p="rules" style="font-size:16px">How to play</button>
 <div class="themes" role="group" aria-label="Colour theme"><span>Theme</span>${THEMES.map(([k,t,a,bb])=>`<button class="thm${TH===k?' on':''}" data-act="theme" data-t="${k}" aria-label="${t}" title="${t}"><i style="--a:${a};--b:${bb}"></i></button>`).join('')}</div></div>
@@ -3277,11 +3290,100 @@ dback:()=>{dStop();clearTimeout(DR.hideT);DR.phase='pick';DR.res=null;render();s
 dwall:()=>{DR.phase='wall';render();scrollTo(0,0)},
 dwalldl:()=>{dWallDownload()},
 dwipe:()=>{if(!DR.wipeArm){DR.wipeArm=Date.now()+4000;render();return}DR.wipeArm=0;wallSet([]);render()}};
-function render(){document.body.dataset.mode=mode;applyTheme();if(mode==='draw'&&DR.lock){hd.innerHTML=hdr();return}const pm=mode==='player'&&!U.page&&PG&&P.seat!=null&&P.seat<PG.n&&!(P.dead&&!P.ghost)&&!(online()&&(NS.phase==='meet'||NS.phase==='over'));document.body.classList.toggle('ph',!!pm);hd.innerHTML=hdr();app.innerHTML=mode==='hub'&&!U.page?vHub():mode==='player'?vPlayer():mode==='draw'?vDraw():vHome();renderOv();if(isImpPhone())updCool(Date.now());syncNet()}
+// ---------- Jigsaw station: the Birthday jigsaw on a spare laptop ----------
+// The birthday photo is picked once on that laptop and kept only there (never uploaded, never in the public site).
+// 20 real jigsaw pieces snap into place; the digits show when the last one goes in.
+const JIG=TASKS.findIndex(t=>t[0]==='Birthday jigsaw');
+const JG_PHOTO='sus-jig-photo',JC=5,JR=4;
+const JG={phase:'start',lock:false,pieces:[],placed:0,t0:0,iv:0,hide:0,hideT:0,done:null,Z:10,skip:false,err:''};
+const jgPhoto=()=>{try{return localStorage.getItem(JG_PHOTO)}catch(e){return null}};
+const jgHas=()=>!!jgPhoto()||JG.skip||store.get('sus-jig-skip')===true;
+function jgSavePhoto(file){if(!file||!/^image\//.test(file.type||'')){JG.err='That isn’t a photo. Pick a .jpg or .png.';render();return}
+const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+// centre-crop to 4:3 and shrink so it fits in this laptop's storage
+const r=4/3;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(sw/sh>r){const w=sh*r;sx=(sw-w)/2;sw=w}else{const h=sw/r;sy=(sh-h)/2;sh=h}
+for(const [W,q] of [[1600,.86],[1200,.8],[900,.75]]){const cv=document.createElement('canvas');cv.width=W;cv.height=W*3/4;cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);
+try{localStorage.setItem(JG_PHOTO,cv.toDataURL('image/jpeg',q));store.set('sus-jig-skip',false);JG.err='';JG.phase='start';render();return}catch(e){}}
+JG.err='This laptop’s browser storage is full. Try a smaller photo.';render()};im.onerror=()=>{JG.err='Couldn’t open that photo. Try a .jpg or .png.';render()};im.src=rd.result};rd.readAsDataURL(file)}
+function jgArt(W,H,dpr){const cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const cx=cv.getContext('2d');
+return new Promise(res=>{const src=jgPhoto();if(src){const im=new Image();im.onload=()=>{cx.drawImage(im,0,0,cv.width,cv.height);res(cv)};im.onerror=()=>res(jgPattern(cv));im.src=src}else res(jgPattern(cv))})}
+function jgPattern(cv){const cx=cv.getContext('2d'),w=cv.width,h=cv.height;const g=cx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#ff6fb5');g.addColorStop(.5,'#a066ff');g.addColorStop(1,'#2fe0e6');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+const r=rng(4242);const C=['#ffd60a','#fff','#ef3340','#25c35c','#ff8c1a','#4a78ff'];for(let i=0;i<160;i++){cx.fillStyle=C[i%C.length];cx.globalAlpha=.85;const x=r()*w,y=r()*h,s=(4+r()*14)*w/1000;if(i%3){cx.beginPath();cx.arc(x,y,s,0,7);cx.fill()}else{cx.save();cx.translate(x,y);cx.rotate(r()*6);cx.fillRect(-s,-s/3,s*2.4,s/1.4);cx.restore()}}
+cx.globalAlpha=1;cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=w/80;
+cx.font=`800 ${w/9}px Inter, sans-serif`;cx.fillText('HAPPY',w/2,h*.36);cx.fillText('BIRTHDAY',w/2,h*.55);const nm2=bdText();if(nm2){cx.font=`800 ${w/16}px Inter, sans-serif`;cx.fillText(nm2.toUpperCase(),w/2,h*.74)}return cv}
+// one edge with a classic tab; k = +1 bulges out, -1 bulges in, 0 flat. Symmetric, so neighbours match exactly.
+function jgEdge(p,ax,ay,bx,by,k){if(!k){p.lineTo(bx,by);return}const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=uy,ny=-ux;
+const P=(t,s)=>[ax+ux*t*L+nx*s*L*k,ay+uy*t*L+ny*s*L*k];p.lineTo(...P(.36,0));
+[[[.40,0],[.43,.03],[.40,.08]],[[.36,.15],[.42,.23],[.50,.23]],[[.58,.23],[.64,.15],[.60,.08]],[[.57,.03],[.60,0],[.64,0]]].forEach(([a,b,c])=>p.bezierCurveTo(...P(...a),...P(...b),...P(...c)));p.lineTo(bx,by)}
+
+function vJig(){
+if(!jgHas())return `<div class="wrap"><div class="head"><p class="eyebrow">Jigsaw station</p><h1>Birthday jigsaw</h1><p class="lead">Leave this laptop in the upstairs nook, plugged in. Pick the birthday photo once. It stays on this laptop only and never goes online.</p></div>
+<div class="card jdrop"><label class="btn pri full" for="jgfile">Choose the photo</label><input id="jgfile" type="file" accept="image/*" hidden>
+<p class="sm">Or drag the photo onto this page, or copy it and press Ctrl+V (Cmd+V on a Mac).</p>${JG.err?`<p class="err">${esc(JG.err)}</p>`:''}
+<button class="lnk" data-act="jgskip">No photo? Use a birthday pattern instead</button></div>
+<button class="lnk" data-act="mode" data-m="home">Back</button></div>`;
+if(JG.phase==='play')return `<div class="jstage-wrap"><div class="jtop"><span class="jt">Birthday jigsaw</span><span class="jcount" id="jgcount">0 / ${JC*JR}</span><span class="sp"></span>${jgPhoto()?`<img class="jbox" src="${jgPhoto()}" alt="The finished picture">`:''}<span class="dtime" id="jgtime">0:00</span></div><div class="jstage" id="jgstage"></div></div>`;
+if(JG.phase==='done'&&JG.done){const d=SD[JIG];return `<div class="wrap"><div class="card dres"><p class="eyebrow">Solved in ${fmt(JG.done.ms)}</p><img class="dthumb jfin" src="${JG.done.img}" alt="The finished jigsaw">
+<h2>Your digits</h2><div class="ddig">${['A','B','C'].map((L,k)=>`<div><span>${L}</span><b>${d[k]}</b></div>`).join('')}</div>
+<p class="lead">Your phone tells you what order to type them in. This screen hides in <span data-end="${JG.hide}">0:25</span>.</p>
+<button class="btn pri full" data-act="jgdone">Done</button></div></div>`}
+const ph=jgPhoto();return `<div class="wrap"><div class="head"><p class="eyebrow">Jigsaw station</p><h1>Birthday jigsaw</h1><p class="lead">Fit all ${JC*JR} pieces together. Pieces click in when they’re in the right spot. When the last one goes in, your digits appear.</p></div>
+${ph?`<img class="dthumb jprev" src="${ph}" alt="The birthday photo">`:''}
+<button class="btn pri full" data-act="jggo">Start the puzzle</button>
+<div class="homefoot"><button class="lnk" data-act="jgphoto">Change the photo</button><button class="lnk" data-act="mode" data-m="home">Leave the station</button></div></div>`}
+
+function jgStop(){clearInterval(JG.iv);JG.iv=0;JG.lock=false}
+async function jgStart(){jgStop();clearTimeout(JG.hideT);JG.phase='play';JG.placed=0;JG.done=null;render();scrollTo(0,0);JG.lock=true;
+const st=$('#jgstage');if(!st)return;const SW=st.clientWidth,SH=st.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+// biggest board that still leaves a free spot for every piece around it
+const slotsFor=W=>{const H=W*3/4,pw=W/JC,ph=H/JR,g=Math.max(10,pw*.2),fx=(SW-W)/2,fy=(SH-H)/2,out=[];
+const side=(x0,x1,y0,y1)=>{const cols=Math.floor((x1-x0+g)/(pw+g)),rows=Math.floor((y1-y0+g)/(ph+g));if(cols<1||rows<1)return;const ox=x0+((x1-x0)-(cols*(pw+g)-g))/2,oy=y0+((y1-y0)-(rows*(ph+g)-g))/2;
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)out.push([ox+c*(pw+g),oy+r*(ph+g)])};
+const pad=Math.max(8,pw*.3);side(pad,fx-pad,pad,SH-pad);side(fx+W+pad,SW-pad,pad,SH-pad);side(fx,fx+W,pad,fy-pad);side(fx,fx+W,fy+H+pad,SH-pad);return out};
+let W=Math.floor(Math.min(SW*.62,SH*.92*4/3));while(W>240&&slotsFor(W).length<JC*JR)W=Math.floor(W*.95);
+const slots=slotsFor(W);
+const H=Math.floor(W*3/4),fx=Math.floor((SW-W)/2),fy=Math.floor((SH-H)/2),pw=W/JC,ph=H/JR,m=Math.ceil(.28*Math.max(pw,ph));
+const frame=document.createElement('div');frame.className='jframe';Object.assign(frame.style,{left:fx+'px',top:fy+'px',width:W+'px',height:H+'px'});st.appendChild(frame);
+const art=await jgArt(W,H,dpr);if(JG.phase!=='play')return;
+const sgn=()=>Math.random()<.5?1:-1,HT=[...Array(JR)].map(()=>[...Array(JC)].map(sgn)),VT=[...Array(JR)].map(()=>[...Array(JC)].map(sgn));
+// scatter spots around the frame, never on it
+const cw=pw+2*m,ch=ph+2*m,spots=shuffle(slots.map(([x,y])=>[x-m,y-m]),Math.random);if(!spots.length)spots.push([0,0]);
+JG.pieces=[];let k=0;
+for(let r=0;r<JR;r++)for(let c=0;c<JC;c++){const p=new Path2D(),x0=m,y0=m,x1=m+pw,y1=m+ph;p.moveTo(x0,y0);
+jgEdge(p,x0,y0,x1,y0,r===0?0:HT[r][c]);jgEdge(p,x1,y0,x1,y1,c===JC-1?0:-VT[r][c+1]);jgEdge(p,x1,y1,x0,y1,r===JR-1?0:-HT[r+1][c]);jgEdge(p,x0,y1,x0,y0,c===0?0:VT[r][c]);p.closePath();
+const cv=document.createElement('canvas');cv.className='jpc';cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);cv.style.width=cw+'px';cv.style.height=ch+'px';
+const cx=cv.getContext('2d');cx.scale(dpr,dpr);cx.save();cx.clip(p);cx.drawImage(art,0,0,art.width,art.height,m-c*pw,m-r*ph,W,H);cx.restore();
+cx.lineJoin='round';cx.strokeStyle='rgba(0,0,0,.45)';cx.lineWidth=2.2;cx.stroke(p);cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=1;cx.stroke(p);
+const s=spots[k%spots.length],j=k>=spots.length?18:4;k++;const pc={r,c,cv,path:p,x:Math.max(-m,Math.min(SW-cw+m,s[0]+(Math.random()-.5)*2*j)),y:Math.max(-m,Math.min(SH-ch+m,s[1]+(Math.random()-.5)*2*j)),tx:fx+c*pw-m,ty:fy+r*ph-m,in:false};
+cv.style.left=pc.x+'px';cv.style.top=pc.y+'px';cv.style.zIndex=++JG.Z;st.appendChild(cv);JG.pieces.push(pc)}
+const hit=document.createElement('canvas').getContext('2d');let drag=null;
+const pick=e=>{const els=document.elementsFromPoint(e.clientX,e.clientY);for(const el of els){const pc=JG.pieces.find(q=>q.cv===el);if(!pc||pc.in)continue;const b=el.getBoundingClientRect();if(hit.isPointInPath(pc.path,e.clientX-b.left,e.clientY-b.top))return pc}return null};
+st.addEventListener('pointerdown',e=>{const pc=pick(e);if(!pc)return;e.preventDefault();try{st.setPointerCapture(e.pointerId)}catch(_){}pc.cv.style.zIndex=++JG.Z;pc.cv.classList.add('lift');drag={pc,dx:e.clientX-pc.x,dy:e.clientY-pc.y,id:e.pointerId}});
+st.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const pc=drag.pc;pc.x=Math.max(-m,Math.min(SW-cw+m,e.clientX-drag.dx));pc.y=Math.max(-m,Math.min(SH-ch+m,e.clientY-drag.dy));pc.cv.style.left=pc.x+'px';pc.cv.style.top=pc.y+'px'});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const pc=drag.pc;drag=null;pc.cv.classList.remove('lift');
+if(Math.hypot(pc.x-pc.tx,pc.y-pc.ty)<Math.max(18,pw*.22)){pc.x=pc.tx;pc.y=pc.ty;pc.in=true;pc.cv.style.left=pc.x+'px';pc.cv.style.top=pc.y+'px';pc.cv.style.zIndex=2;pc.cv.classList.add('jin');JG.placed++;beep(660+JG.placed*12,.06,'triangle');
+const ct=$('#jgcount');if(ct)ct.textContent=`${JG.placed} / ${JC*JR}`;if(JG.placed===JC*JR)jgFinish(art)}};
+st.addEventListener('pointerup',drop);st.addEventListener('pointercancel',drop);
+JG.t0=Date.now();JG.iv=setInterval(()=>{const t=$('#jgtime');if(t)t.textContent=fmt(Math.floor((Date.now()-JG.t0)/1000)*1000)},250)}
+function jgFinish(art){const ms=Date.now()-JG.t0;jgStop();beep(880,.15,'triangle');setTimeout(()=>beep(1175,.3,'triangle'),160);
+let img='';try{img=art.toDataURL('image/jpeg',.85)}catch(e){}
+setTimeout(()=>{if(mode!=='jig'||JG.phase!=='play')return;JG.done={ms,img};JG.phase='done';JG.hide=Date.now()+25000;clearTimeout(JG.hideT);
+JG.hideT=setTimeout(()=>{if(mode==='jig'&&JG.phase==='done'){JG.phase='start';JG.done=null;render()}},25000);render()},900)}
+const JACT={
+jggo:()=>{jgStart()},
+jgdone:()=>{clearTimeout(JG.hideT);JG.phase='start';JG.done=null;render();scrollTo(0,0)},
+jgskip:()=>{store.set('sus-jig-skip',true);JG.phase='start';render()},
+jgphoto:()=>{try{localStorage.removeItem(JG_PHOTO)}catch(e){}store.set('sus-jig-skip',false);JG.skip=false;JG.err='';render()}};
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='jgfile'&&e.target.files&&e.target.files[0])jgSavePhoto(e.target.files[0])});
+document.addEventListener('paste',e=>{if(mode!=='jig'||jgPhoto())return;const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>/^image\//.test(i.type));if(it){e.preventDefault();jgSavePhoto(it.getAsFile())}});
+document.addEventListener('dragover',e=>{if(mode==='jig'&&!jgPhoto())e.preventDefault()});
+document.addEventListener('drop',e=>{if(mode!=='jig'||jgPhoto())return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)jgSavePhoto(f)});
+function render(){document.body.dataset.mode=mode;applyTheme();if((mode==='draw'&&DR.lock)||(mode==='jig'&&JG.lock)){hd.innerHTML=hdr();return}const pm=mode==='player'&&!U.page&&PG&&P.seat!=null&&P.seat<PG.n&&!(P.dead&&!P.ghost)&&!(online()&&(NS.phase==='meet'||NS.phase==='over'));document.body.classList.toggle('ph',!!pm);hd.innerHTML=hdr();app.innerHTML=mode==='hub'&&!U.page?vHub():mode==='player'?vPlayer():mode==='draw'?vDraw():mode==='jig'?vJig():vHome();renderOv();if(isImpPhone())updCool(Date.now());syncNet()}
 // ---------- events ----------
 const ACT={
 ...DACT,
-mode:b=>{dStop();clearTimeout(DR.hideT);DR.phase='pick';DR.res=null;mode=b.dataset.m;U.page='';U.modal=null;save();render();scrollTo(0,0)},
+...JACT,
+mode:b=>{dStop();clearTimeout(DR.hideT);DR.phase='pick';DR.res=null;jgStop();clearTimeout(JG.hideT);JG.phase='start';JG.done=null;mode=b.dataset.m;U.page='';U.modal=null;save();render();scrollTo(0,0)},
 page:b=>{U.page=b.dataset.p;render();scrollTo(0,0)},
 theme:b=>{TH=b.dataset.t;store.set('sus-theme',TH);render()},
 step:b=>{H.step=Math.min(4,Math.max(1,(H.step||1)+(+b.dataset.d)));save();render();scrollTo(0,0)},
