@@ -2658,7 +2658,7 @@ const TASKS=[
 ['Pong shot','Downstairs entertainment lounge','Bounce shots only, from behind the tape line. Sink a ball in cup A, B or C and you may lift that cup and flip the note underneath to read its digit. Get all three, then put the notes back face down with the cups on top.','6 cups in a triangle at the end of a table, 3 of them marked A, B, C, each with a splash of water so balls stay in. Each marked cup’s note (print pack, Cards 1) lies face down under it. 3 balls and a tape line about 2.5 m away.',0,['6 plastic cups','Ping-pong balls (a pack of 6 or more)'],null,null,5],
 ['Balloon pop','Downstairs playroom','Find a red (A), a blue (B) and a yellow (C) balloon in the pile and pop each one by sitting on it. No hands, no feet, no pins. Unfold the slip inside to read that piece’s digit. Bin the slips.','About 15 balloons of each colour. Fold each slip (print pack, Cards 4) on its dotted line with the print inside, then fold it again. A slips go in red balloons, B in blue, C in yellow. Blow them up the night before and pile them together.',0,['About 50 balloons in red, blue and yellow','A balloon pump (saves your lungs)'],null,null,6],
 ['Laser maze','Upstairs corridor','Get to the far end of the upstairs corridor maze without touching a single string, lift the flaps to read the cards for A, B and C, then come all the way back through. Touch a string and you start again from the beginning.','At least 15 strands of red yarn criss-crossing the hallway at different heights, ankle to chest, taped to the walls with painter’s tape. At the far end, tape the 3 digit cards to the wall and tape a flap over each one along its top edge only (print pack, Cards 1). Use a stretch of the upstairs corridor away from the top of the stairs (blocking bedroom doors during the game is fine), so nobody can reach the cards without going through.',1,['Red yarn (1 ball)'],null,null,7],
-['Birthday portrait','Main floor, dining table','Go to the drawing laptop on the dining table and tap your name. Draw one of the birthday people with your wrong hand: you get 30 seconds. The laptop checks you really drew before it shows the digits for A, B and C.','A spare laptop or tablet on the dining table, plugged in. Open the Sus House site on it, choose Drawing station and type the game code once so it knows everyone’s names. It only shows the digits after a real 30-second drawing, and it saves every portrait to a wall the birthday people can download at the end. No spare laptop? Use a sketchpad with the digit card (print pack, Cards 3) face down under it, and time 30 seconds on a phone.',0,['A spare laptop or tablet for the drawing station (a mouse or a touch screen makes drawing easier)'],null,null,8],
+['Birthday portrait','Main floor, dining table','Go to the drawing laptop on the dining table and tap your name. Draw one of the birthday people with your wrong hand: you get 30 seconds. When time’s up, the laptop shows the digits for A, B and C.','A spare laptop or tablet on the dining table, plugged in. Open the Sus House site on it, choose Drawing station and type the game code once so it knows everyone’s names. It shows the digits when the 30 seconds are up, and it saves every portrait to a wall the birthday people can download at the end.',0,['A spare laptop or tablet for the drawing station (a mouse or a touch screen makes drawing easier)'],null,null,8],
 ['UV secret scan','Half bath off the kitchen','Close the door, turn off the light and hunt for the 3 glowing notes hidden around the half bath with the UV torch. Each one has a letter and a digit. Leave them where they are and put the light back on when you go.','With the UV invisible-ink pen, write A and its digit, B and its digit, C and its digit on 3 small strips of white tape. Hide them around the half bath: under the sink’s edge, behind the door, under the toilet-roll holder. Tie the pen’s light to something so it stays there.',0,['UV invisible-ink pen with a built-in light (get 2 in case one dies)','White tape or small white labels'],null,null,9],
 ['Crack the riddles','Downstairs wine room','Solve the 3 riddles on the card. Each answer is a single digit: riddle A gives piece A, riddle B gives piece B, riddle C gives piece C. Whisper your answers, don’t shout them.','Print the riddle card and hint card (print pack, Cards 2), or write these on a card. A: What comes next: O, T, T, F, F, S, S, E, … ? B: A snail is at the bottom of a 10-metre well. Every day it climbs 3 metres, every night it slides back 2. On which day does it get out? C: A girl has as many brothers as sisters, but each of her brothers has only half as many brothers as sisters. How many kids are in the family? The answers are fixed: A 9, B 8, C 7. Optional hint envelope (open it only after 10 squats): A, they’re first letters. B, watch the last day. C, try 4 girls.',0,['An envelope for the hints (optional)'],[9,8,7],null,10],
 ['Lockbox','Downstairs living area','The clue card has a 4-letter word in code. Crack the word, turn it into 4 numbers on a phone keypad, then dial them into the lockbox and open it with the button under the dials. Read the digit card inside and put it back. Shut the box and scramble the dials when you leave.','Your 4-dial lockbox comes set to 0000. Follow the reset steps in its leaflet to change the code to 2253, and test it twice with the box open before you shut it. Fold the digit card (print pack, Cards 2) small enough to fit inside, shut the box and scramble the dials. Hang it by its shackle on a door handle or railing. Clue card (print pack, Cards 2): “FDNH. Every letter has moved 3 places forward in the alphabet. Then dial the word on a phone keypad (ABC = 2, DEF = 3 and so on).” The answer is CAKE, which dials as 2253.',0,['A 4-dial lockbox (the one you ordered)'],null,null,11],
@@ -2667,6 +2667,7 @@ const TASKS=[
 ['Trick shots','Basketball court, outside','Score a basket from each of the 3 chalk spots marked A, B and C. Each spot has a cone with a note underneath: you may lift the cone and flip the note only once you’ve scored from that spot. Put the notes back face down and the cones on top before you go.','Mark 3 spots on the court with chalk or tape: A close, B mid-range, C far. Put that spot’s note (print pack, Cards 3) face down under a cone on each spot, with a small stone on the note so it can’t blow away. Leave a basketball by the hoop.',1,['Sidewalk chalk or tape','3 small cones (or upside-down cups)','A basketball (check if the house has one)'],null,null,14]
 ];
 const PORTRAIT=TASKS.findIndex(t=>t[0]==='Birthday portrait');
+const BALLOON=TASKS.findIndex(t=>t[0]==='Balloon pop');
 const ALWAYS=['Waterproof marker','Painter’s tape','Index cards or sticky notes','Glow sticks or wristbands in each player’s colour','A Bluetooth speaker for the Ship Computer (optional, for the announcer)'];
 const ROLES={
 crew:{t:'Crewmate',c:'#46d8ec',i:'#03222f',d:'Do your tasks, upload each code at the Ship Computer, and vote out the impostor.'},
@@ -2889,6 +2890,7 @@ ${opt('reactor','Reactor timer',[[30,'0:30'],[45,'0:45'],[60,'1:00']])}
 </div></details>`}
 if(st===3)body=`<p class="lead">Untick anything your house can’t do. Each player gets ${Math.min(s.tpp,I.cnt)} of these.</p>
 <div class="stl">${TASKS.map((t,i)=>`<label class="st"><input class="chk" type="checkbox" data-mask="${i}"${(s.mask>>i)&1?' checked':''}><span class="sn">${i+1}</span><span><b>${t[0]}</b>${t[4]?'<span class="vb">Visual</span>':''}<br><span class="sm">${t[1]}</span></span></label>`).join('')}</div>
+${(H.pastBal||[]).length?`<p class="sm">Balloon pop is once a night per person. Already popped: ${esc(andJoin(H.pastBal))}. <button class="lnk" data-act="balreset">Start a new night</button></p>`:''}
 <button class="btn alt full" data-act="cards">Station set-up and shopping list</button>`;
 if(st===4){const cp=PRESETS.find(p=>p[0]===curPreset());body=`<div class="card"><div class="sum">
 <div><span class="mut">Players</span><b>${I.n}</b></div>
@@ -3013,9 +3015,15 @@ const g={seed:0,n,imp,sher:s.sher,jest:s.jest,eng:s.eng,exe:s.exe,chaos:imp>1&&s
 // Impostor rotation: nobody is impostor again until everyone has had a turn (kept by name, never shown).
 const names=H.names.map((x,i)=>(x||'').trim()||COLORS[i][0]);let past=(H.pastImp||[]).filter(x=>names.includes(x));
 if(names.filter(x=>!past.includes(x)).length<imp)past=(H.lastImp||[]).filter(x=>names.includes(x));
-let pick=null,imps=[];for(let k=0;k<400&&pick==null;k++){const sd=Math.floor(Math.random()*4096),d=deal({...g,seed:sd}),im=d.roles.map((r,i)=>r==='imp'?names[i]:null).filter(Boolean);if(im.every(x=>!past.includes(x))){pick=sd;imps=im}}
-if(pick==null){pick=Math.floor(Math.random()*4096);const d=deal({...g,seed:pick});imps=d.roles.map((r,i)=>r==='imp'?names[i]:null).filter(Boolean)}
+// Balloon pop: the slips can't change between games, so each person gets it at most once a night.
+const balOn=BALLOON>=0&&((g.mask>>BALLOON)&1),pb=(H.pastBal||[]).filter(x=>names.includes(x));
+const balOk=d=>!balOn||d.tasks.every((t,s)=>!t.includes(BALLOON)||!pb.includes(names[s]));
+const impsOf=d=>d.roles.map((r,i)=>r==='imp'?names[i]:null).filter(Boolean);
+let pick=null;for(const [tries,needBal] of [[3000,true],[400,false]]){for(let k=0;k<tries&&pick==null;k++){const sd=Math.floor(Math.random()*4096),d=deal({...g,seed:sd});if(impsOf(d).every(x=>!past.includes(x))&&(!needBal||balOk(d)))pick=sd}if(pick!=null)break}
+if(pick==null)pick=Math.floor(Math.random()*4096);
+const dd=deal({...g,seed:pick}),imps=impsOf(dd);
 g.seed=pick;H.pastImp=[...past,...imps];H.lastImp=imps;
+H.balNext=balOn?dd.tasks.map((t,s)=>t.includes(BALLOON)?names[s]:null).filter(Boolean):[];
 Object.assign(H,{g,code:encode(g),phase:'lobby',view:'lobby',dead:Array(n).fill(false),em:Array(n).fill(0),done:[],fake:[],shown:0,round:1,sab:{st:'idle'},sabUsed:false,bmUsed:false,bm:null,lastBm:null,meet:null,win:null});
 derive();save();render();scrollTo(0,0)}
 function doUpload(s,code){const r=D.roles[s];
@@ -3203,7 +3211,7 @@ ${DR.err?`<p class="err">${esc(DR.err)}</p>`:msg?`<p class="sm">${msg}</p>`:''}
 <button class="lnk" data-act="mode" data-m="home">Back</button></div>`}
 const nn=dNames(),bd=dBd();
 if(DR.phase==='ready'&&DR.who!=null){const i=DR.who;return `<div class="wrap"><div class="card dready" style="--c:${COLORS[i][1]}"><p class="eyebrow">${esc(nn[i])}</p><h1>${esc(dPrompt(i))}</h1>
-<p class="lead">Switch to your wrong hand. You get 30 seconds and the timer can’t be stopped. Use the whole page: scribbles don’t count.</p>
+<p class="lead">Switch to your wrong hand. You get 30 seconds and the timer can’t be stopped. Your digits show when time’s up, and your drawing goes on the birthday wall.</p>
 <button class="btn pri full" data-act="dgo">Start drawing</button><button class="lnk" data-act="dback">Not you? Go back</button></div></div>`}
 if(DR.phase==='draw'){const i=DR.who;return `<div class="dstage"><div class="dtop"><span class="dwho"><span class="dot" style="--c:${COLORS[i][1]}"></span>${esc(nn[i])}</span><span class="dprompt">${esc(dPrompt(i))}, wrong hand</span><span class="dtime" id="dtime">0:30</span></div>
 <div class="dcvw"><canvas id="dcv" class="dcv" width="800" height="600" aria-label="Drawing area"></canvas><div class="dcount" id="dcount">3</div></div>
@@ -3213,9 +3221,8 @@ if(r.ok){const d=dDigits();return `<div class="wrap"><div class="card dres"><p c
 <h2>Your digits</h2><div class="ddig">${['A','B','C'].map((L,k)=>`<div><span>${L}</span><b>${d[k]}</b></div>`).join('')}</div>
 <p class="lead">Your phone tells you what order to type them in. This screen hides in <span data-end="${DR.hide}">0:25</span>.</p>
 <button class="btn pri full" data-act="dback">Done</button></div></div>`}
-return `<div class="wrap"><div class="card dres"><p class="eyebrow">Time’s up</p><h1>That’s not a portrait</h1><img class="dthumb" src="${r.img}" alt="Your drawing">
-<p class="lead">The station wants a real drawing: more lines, spread across the page. No digits this time.</p>
-<div class="row2"><button class="btn pri" data-act="dgo">Try again</button><button class="btn" data-act="dback">Back</button></div></div></div>`}
+}
+
 if(DR.phase==='wall'){const w=wallGet();return `<div class="wrap"><div class="head"><p class="eyebrow">Drawing station</p><h1>Portrait wall</h1><p class="lead">${w.length?`${w.length} portrait${w.length>1?'s':''} so far. Tap one to download it.`:'No portraits yet.'}</p></div>
 ${w.length?`<div class="wall">${w.map((p,k)=>`<a class="wcell" href="${p.img}" download="portrait-${k+1}-${String(p.n).replace(/[^A-Za-z0-9]+/g,'-')}.png"><img src="${p.img}" alt="Portrait by ${esc(p.n)}"><span><span class="dot" style="--c:${p.c}"></span>${esc(p.n)}</span></a>`).join('')}</div>`:''}
 <div class="row2"><button class="btn pri" data-act="dwalldl"${w.length?'':' disabled'}>Download the whole wall</button><button class="btn" data-act="dback">Back</button></div>
@@ -3244,9 +3251,9 @@ function dTick(){const rem=DR.end-Date.now(),t=$('#dtime');if(t){t.textContent=f
 const s=Math.ceil(rem/1000);if(hot&&s>0&&s!==DR.lastS){DR.lastS=s;beep(520,.08,'square')}}
 if(rem<=0)dFinish()}
 function dFinish(){const i=DR.who,cv=DR.cv;dStop();DR.last=null;beep(330,.5,'sawtooth');
-const b=DR.bb,ok=DR.len>=1100&&DR.strokes>=3&&!!b&&(b[2]-b[0])>=200&&(b[3]-b[1])>=150;
+const ok=true,drew=DR.strokes>0;
 let img='';try{img=cv.toDataURL('image/png')}catch(e){}
-if(ok&&img){const w=wallGet(),nn=dNames();w.push({n:nn[i],c:COLORS[i][1],t:Date.now(),img});if(!wallSet(w)){let jpg='';try{jpg=cv.toDataURL('image/jpeg',.7)}catch(e){}w[w.length-1].img=jpg;if(!jpg||!wallSet(w))toast('The wall is full. Download it, then delete some.')}}
+if(drew&&img){const w=wallGet(),nn=dNames();w.push({n:nn[i],c:COLORS[i][1],t:Date.now(),img});if(!wallSet(w)){let jpg='';try{jpg=cv.toDataURL('image/jpeg',.7)}catch(e){}w[w.length-1].img=jpg;if(!jpg||!wallSet(w))toast('The wall is full. Download it, then delete some.')}}
 DR.res={ok,img};DR.phase='result';
 if(ok){DR.hide=Date.now()+25000;clearTimeout(DR.hideT);DR.hideT=setTimeout(()=>{if(mode==='draw'&&DR.phase==='result'){DR.phase='pick';DR.res=null;render()}},25000)}
 render()}
@@ -3279,6 +3286,7 @@ page:b=>{U.page=b.dataset.p;render();scrollTo(0,0)},
 theme:b=>{TH=b.dataset.t;store.set('sus-theme',TH);render()},
 step:b=>{H.step=Math.min(4,Math.max(1,(H.step||1)+(+b.dataset.d)));save();render();scrollTo(0,0)},
 set:b=>{const k=b.dataset.k;H.set[k]=JSON.parse(b.dataset.v);if(k==='imp'&&H.set.imp<2)H.set.chaos=false;save();render()},
+balreset:()=>{H.pastBal=[];H.balNext=[];save();render()},
 bdtog:b=>{const i=+b.dataset.i,l=bdl();H.bday=l.includes(i)?l.filter(x=>x!==i):[...l,i].sort((a,b)=>a-b);save();render()},
 preset:b=>{const p=PRESETS.find(x=>x[0]===b.dataset.p);Object.assign(H.set,p[3]);save();render()},
 add:()=>{H.names.push('');save();render();const e=$('#nm'+(H.names.length-1));e&&e.focus()},
@@ -3292,7 +3300,7 @@ try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy 
 create:()=>newGame(),
 tosetup:()=>{H.phase='setup';H.view='setup';H.step=2;save();render();scrollTo(0,0)},
 go:()=>{wake();say('Shhh. Everyone, tap New round on your phone.');
-seq([['Shhh','Everyone: tap New round on your phone',2800],['3','',1000,440],['2','',1000,440],['1','',1000,440],['Go','Go do your tasks',1300,880]],()=>{H.phase='play';save();render()})},
+seq([['Shhh','Everyone: tap New round on your phone',2800],['3','',1000,440],['2','',1000,440],['1','',1000,440],['Go','Go do your tasks',1300,880]],()=>{H.phase='play';H.pastBal=[...new Set([...(H.pastBal||[]),...(H.balNext||[])])];H.balNext=[];save();render()})},
 upload:()=>{U.modal={k:'up',step:'who',d:''};renderOv()},
 who:b=>{U.modal.seat=+b.dataset.s;U.modal.step='pad';renderOv()},
 key:b=>{const m=U.modal;if(m.d.length<3){m.d+=b.dataset.v;beep(500,.04)}renderOv()},
