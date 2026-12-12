@@ -286,6 +286,40 @@ body.ph{padding-bottom:110px}
 .alarm{position:relative;text-align:center;display:grid;gap:14px;justify-items:center;width:min(560px,100%)}
 #toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,30px);opacity:0;z-index:60;background:var(--ink);color:var(--bg);font-weight:600;padding:14px 20px;border-radius:16px;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.choice.d{min-height:96px}.choice.d b{font-size:24px}
+.dpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.dname{display:flex;align-items:center;gap:12px;min-height:84px;padding:18px 20px;border-radius:20px;border:0;background:var(--s1);color:var(--ink);font:800 24px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line),0 6px 0 var(--line);transition:transform .08s;text-align:left}
+.dname:active{transform:translateY(4px)}
+.dname .dot{width:20px;height:20px}
+.dready{text-align:center;justify-items:center;border-top:6px solid var(--c)}
+.dready h1{font-size:clamp(32px,5vw,52px);margin:0}
+.dstage{max-width:1100px;margin:0 auto;padding:14px max(3vw,14px) 24px;display:grid;gap:12px;justify-items:center}
+.dtop{width:100%;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.dwho{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.dwho .dot{width:20px;height:20px}
+.dprompt{flex:1;color:var(--mut);font-weight:600}
+.dtime{font:800 46px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dtime.hot{color:#ef3340}
+.dcvw{position:relative;width:min(100%,calc((100dvh - 250px)*4/3));min-width:min(100%,300px)}
+.dcv{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#fff;border-radius:18px;touch-action:none;cursor:crosshair;box-shadow:0 0 0 1.5px var(--line)}
+.dcount{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(80px,16vw,190px)/1 Inter,sans-serif;color:#1b1b1f;background:rgba(255,255,255,.8);border-radius:18px;pointer-events:none}
+.dcount.off{display:none}
+.dtools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pen{width:40px;height:40px;border-radius:50%;border:0;background:var(--p);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.pen.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.dtools .btn{flex:0 0 auto;min-height:44px;padding:8px 20px}
+.dres{text-align:center;justify-items:center}
+.dres h1,.dres h2{margin:0}
+.dthumb{width:min(100%,420px);border-radius:14px;background:#fff;display:block}
+.ddig{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ddig div{display:grid;gap:4px;padding:14px 22px;border-radius:18px;background:var(--s2);min-width:96px}
+.ddig span{font-weight:700;color:var(--mut)}
+.ddig b{font:800 64px/1 Inter,sans-serif;color:var(--gold)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.wcell{display:grid;gap:8px;padding:10px;border-radius:16px;background:var(--s1);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.wcell img{width:100%;border-radius:10px;background:#fff;display:block}
+.wcell>span{display:inline-flex;align-items:center;gap:8px}
+.wcell .dot{width:14px;height:14px}
 </style>
 <header class="hd" id="hd"><span class="logo">Sus House</span></header>
 <main id="app"><div class="wrap"><p class="mut">Loading the game…</p></div></main>
@@ -2624,14 +2658,15 @@ const TASKS=[
 ['Pong shot','Downstairs entertainment lounge','Bounce shots only, from behind the tape line. Sink a ball in cup A, B or C and you may lift that cup and flip the note underneath to read its digit. Get all three, then put the notes back face down with the cups on top.','6 cups in a triangle at the end of a table, 3 of them marked A, B, C, each with a splash of water so balls stay in. Each marked cup’s note (print pack, Cards 1) lies face down under it. 3 balls and a tape line about 2.5 m away.',0,['6 plastic cups','Ping-pong balls (a pack of 6 or more)'],null,null,5],
 ['Balloon pop','Downstairs playroom','Find a red (A), a blue (B) and a yellow (C) balloon in the pile and pop each one by sitting on it. No hands, no feet, no pins. Unfold the slip inside to read that piece’s digit. Bin the slips.','About 15 balloons of each colour. Fold each slip (print pack, Cards 4) on its dotted line with the print inside, then fold it again. A slips go in red balloons, B in blue, C in yellow. Blow them up the night before and pile them together.',0,['About 50 balloons in red, blue and yellow','A balloon pump (saves your lungs)'],null,null,6],
 ['Laser maze','Upstairs corridor','Get to the far end of the upstairs corridor maze without touching a single string, lift the flaps to read the cards for A, B and C, then come all the way back through. Touch a string and you start again from the beginning.','At least 15 strands of red yarn criss-crossing the hallway at different heights, ankle to chest, taped to the walls with painter’s tape. At the far end, tape the 3 digit cards to the wall and tape a flap over each one along its top edge only (print pack, Cards 1). Use a stretch of the upstairs corridor away from the top of the stairs (blocking bedroom doors during the game is fine), so nobody can reach the cards without going through.',1,['Red yarn (1 ball)'],null,null,7],
-['Birthday portrait','Main floor, dining table','Draw the birthday girl with your wrong hand in 60 seconds (time it on your phone) and sign it with your colour. Then lift the pad and flip the card underneath for the digits for A, B and C. Birthday girl: self-portrait.','A sketchpad on a clipboard or tray and a pen. The digit card (print pack, Cards 3) lies face down under the pad. She keeps the pad after.',0,['Sketchpad','Pens','Clipboard or tray'],null,null,8],
+['Birthday portrait','Main floor, dining table','Go to the drawing laptop on the dining table and tap your name. Draw one of the birthday people with your wrong hand: you get 30 seconds. The laptop checks you really drew before it shows the digits for A, B and C.','A spare laptop or tablet on the dining table, plugged in. Open the Sus House site on it, choose Drawing station and type the game code once so it knows everyone’s names. It only shows the digits after a real 30-second drawing, and it saves every portrait to a wall the birthday people can download at the end. No spare laptop? Use a sketchpad with the digit card (print pack, Cards 3) face down under it, and time 30 seconds on a phone.',0,['A spare laptop or tablet for the drawing station (a mouse or a touch screen makes drawing easier)'],null,null,8],
 ['UV secret scan','Half bath off the kitchen','Close the door, turn off the light and hunt for the 3 glowing notes hidden around the half bath with the UV torch. Each one has a letter and a digit. Leave them where they are and put the light back on when you go.','With the UV invisible-ink pen, write A and its digit, B and its digit, C and its digit on 3 small strips of white tape. Hide them around the half bath: under the sink’s edge, behind the door, under the toilet-roll holder. Tie the pen’s light to something so it stays there.',0,['UV invisible-ink pen with a built-in light (get 2 in case one dies)','White tape or small white labels'],null,null,9],
 ['Crack the riddles','Downstairs wine room','Solve the 3 riddles on the card. Each answer is a single digit: riddle A gives piece A, riddle B gives piece B, riddle C gives piece C. Whisper your answers, don’t shout them.','Print the riddle card and hint card (print pack, Cards 2), or write these on a card. A: What comes next: O, T, T, F, F, S, S, E, … ? B: A snail is at the bottom of a 10-metre well. Every day it climbs 3 metres, every night it slides back 2. On which day does it get out? C: A girl has as many brothers as sisters, but each of her brothers has only half as many brothers as sisters. How many kids are in the family? The answers are fixed: A 9, B 8, C 7. Optional hint envelope (open it only after 10 squats): A, they’re first letters. B, watch the last day. C, try 4 girls.',0,['An envelope for the hints (optional)'],[9,8,7],null,10],
 ['Lockbox','Downstairs living area','The clue card has a 4-letter word in code. Crack the word, turn it into 4 numbers on a phone keypad, then dial them into the lockbox and open it with the button under the dials. Read the digit card inside and put it back. Shut the box and scramble the dials when you leave.','Your 4-dial lockbox comes set to 0000. Follow the reset steps in its leaflet to change the code to 2253, and test it twice with the box open before you shut it. Fold the digit card (print pack, Cards 2) small enough to fit inside, shut the box and scramble the dials. Hang it by its shackle on a door handle or railing. Clue card (print pack, Cards 2): “FDNH. Every letter has moved 3 places forward in the alphabet. Then dial the word on a phone keypad (ABC = 2, DEF = 3 and so on).” The answer is CAKE, which dials as 2253.',0,['A 4-dial lockbox (the one you ordered)'],null,null,11],
 ['Fix comms','Laundry room','The message card has 3 Morse code messages. Each spells a number word, like FOUR. Decode them with the letter key: message A gives piece A, and so on.','Print the letter key and message card (print pack, Cards 3). No printer? Use two index cards: copy the Morse letter key on one and messages A, B and C on the other. Station set-up shows exactly what to write.',0,['Two index cards'],null,'morse',12],
-['Birthday jigsaw','Upstairs seating nook','Put together the photo of the birthday girl. The digits for A, B and C are split across the pieces, so you can only read them once it’s finished. Break it up and put the pieces back in the box.','Print the jigsaw page from the print pack on card stock. Her photo and the digits are already on it, with the digits split across the pieces. Cut around each of the 20 pieces and keep them in a small box.',0,['Card stock to print the jigsaw page on','Scissors and a small box'],null,null,13],
+['Birthday jigsaw','Upstairs seating nook','Put together the birthday photo. The digits for A, B and C are split across the pieces, so you can only read them once it’s finished. Break it up and put the pieces back in the box.','Print the jigsaw page from the print pack on card stock. The photo and the digits are already on it, with the digits split across the pieces. Cut around each of the 20 pieces and keep them in a small box.',0,['Card stock to print the jigsaw page on','Scissors and a small box'],null,null,13],
 ['Trick shots','Basketball court, outside','Score a basket from each of the 3 chalk spots marked A, B and C. Each spot has a cone with a note underneath: you may lift the cone and flip the note only once you’ve scored from that spot. Put the notes back face down and the cones on top before you go.','Mark 3 spots on the court with chalk or tape: A close, B mid-range, C far. Put that spot’s note (print pack, Cards 3) face down under a cone on each spot, with a small stone on the note so it can’t blow away. Leave a basketball by the hoop.',1,['Sidewalk chalk or tape','3 small cones (or upside-down cups)','A basketball (check if the house has one)'],null,null,14]
 ];
+const PORTRAIT=TASKS.findIndex(t=>t[0]==='Birthday portrait');
 const ALWAYS=['Waterproof marker','Painter’s tape','Index cards or sticky notes','Glow sticks or wristbands in each player’s colour','A Bluetooth speaker for the Ship Computer (optional, for the announcer)'];
 const ROLES={
 crew:{t:'Crewmate',c:'#46d8ec',i:'#03222f',d:'Do your tasks, upload each code at the Ship Computer, and vote out the impostor.'},
@@ -2687,7 +2722,7 @@ const ord=(g,s,t)=>shuffle([0,1,2],rng(g.seed*613+s*131+t*977+11));
 const ordTxt=(g,s,t)=>ord(g,s,t).map(i=>'ABC'[i]).join(' → ');
 const pieceDigits=key=>TASKS.map((t,i)=>t[6]?t[6].slice():shuffle([0,1,2,3,4,5,6,7,8,9],rng(key*1009+(t[8]!=null?t[8]:i)*97+5)).slice(0,3));
 
-function defHub(){return{v:V,phase:'setup',view:"setup",step:1,names:['Maya','Jordan','Priya','Leo','Sam','Ava'],sample:true,bday:0,
+function defHub(){return{v:V,phase:'setup',view:"setup",step:1,names:['Shu','Nes','Jordan','Priya','Leo','Sam'],sample:true,bday:[0,1],
 set:{...ROLELESS,sil:true,tpp:4,cd:0,mask:2047,disc:90,vtime:30,bar:'meet',em:1,reactor:45,dbl:true,voice:true},key:1212}}
 
 let mode='home',H=defHub(),P={},D=null,SD=[],PG=null,PD=null;
@@ -2696,6 +2731,13 @@ const pads={L:false,R:false};
 function derive(){SD=pieceDigits(H.key);D=H.g?deal(H.g):null;PG=P.code?decode(P.code):null;PD=PG?deal(PG):null}
 function save(){store.set('sus-mode',mode);store.set('sus-hub',H);store.set('sus-player',P);if(mode==='hub')pubState()}
 const nm=i=>(H.names[i]||'').trim()||COLORS[i][0];
+// Birthday people: a list of seats (more than one birthday is allowed).
+const bdl=()=>(Array.isArray(H.bday)?H.bday:[]).filter(i=>i>=0&&i<H.names.length);
+const isBd=s=>bdl().includes(s);
+const andJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const bdText=()=>andJoin(bdl().map(nm));
+function normBday(raw,names){if(Array.isArray(raw))return raw.filter(i=>Number.isInteger(i));
+const m=(names||[]).map((x,i)=>/^\s*(shu|nes)\s*$/i.test(x||'')?i:-1).filter(i=>i>=0);return m.length?m:typeof raw==='number'&&raw>=0?[raw]:[]}
 const dot=s=>`<span class="dot" style="--c:${COLORS[s][1]}"></span>`;
 const seats=()=>[...Array(H.g?H.g.n:0).keys()];
 const isCrew=s=>TASKROLE(D.roles[s]);
@@ -2732,7 +2774,7 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const netTopic=code=>'sushouse-v1/'+String(code).replace(/[^A-Z0-9]/gi,'').toUpperCase();
 function netStart(code,role,seat){if(typeof mqtt==='undefined'||!mqtt.connect)return;const t=netTopic(code);if(NET.topic===t&&NET.role===role)return;netStop();NET.topic=t;NET.role=role;NET.lastTs=0;NET.t0=Date.now();setTimeout(()=>{if(NET.topic===t&&!NET.up)render()},9500);
 BROKERS.forEach(url=>{let c;try{c=mqtt.connect(url,{clientId:'sh'+rid(),keepalive:30,reconnectPeriod:3000,connectTimeout:10000,clean:true})}catch(e){return}
-c.on('connect',()=>{c._ok=true;netCount();try{c.subscribe(role==='hub'?[t+'/in']:[t+'/state',t+'/out/'+seat],{qos:1})}catch(e){}if(role==='hub')pubState(true);else netSend({t:'hello'})});
+c.on('connect',()=>{c._ok=true;netCount();try{c.subscribe(role==='hub'?[t+'/in']:role==='draw'?[t+'/state']:[t+'/state',t+'/out/'+seat],{qos:1})}catch(e){}if(role==='hub')pubState(true);else if(role!=='draw')netSend({t:'hello'})});
 ['close','offline','end'].forEach(ev=>c.on(ev,()=>{c._ok=false;netCount()}));c.on('error',()=>{});
 c.on('message',(tp,buf)=>{let m;try{m=JSON.parse(String(buf))}catch(e){return}onNet(tp,m)});
 NET.conns.push(c)})}
@@ -2740,14 +2782,14 @@ function netStop(){NET.conns.forEach(c=>{try{c.end(true)}catch(e){}});NET.conns=
 function netCount(){const u=NET.conns.filter(c=>c._ok).length;if(u!==NET.up){const was=NET.up;NET.up=u;if(!was||!u)render();else hd.innerHTML=hdr()}}
 function netPub(sub,obj,retain){if(!NET.topic)return false;const s=JSON.stringify(obj);let sent=false;NET.conns.forEach(c=>{if(c._ok)try{c.publish(NET.topic+'/'+sub,s,{qos:1,retain:!!retain});sent=true}catch(e){}});return sent}
 function netSend(o){if(P.seat==null)return false;return netPub('in',{...o,id:o.id||rid(),seat:P.seat},false)}
-function syncNet(){if(mode==='hub'&&H.g&&H.phase!=='setup')netStart(H.code,'hub');else if(mode==='player'&&PG&&P.seat!=null&&P.seat<PG.n)netStart(P.code,'p'+P.seat,P.seat);else if(NET.topic)netStop()}
+function syncNet(){if(mode==='hub'&&H.g&&H.phase!=='setup')netStart(H.code,'hub');else if(mode==='player'&&PG&&P.seat!=null&&P.seat<PG.n)netStart(P.code,'p'+P.seat,P.seat);else if(mode==='draw'&&DS.code)netStart(DS.code,'draw');else if(NET.topic)netStop()}
 function onNet(tp,m){if(m.id){if(NET.seen.has(m.id))return;NET.seen.add(m.id);if(NET.seen.size>400)NET.seen=new Set([...NET.seen].slice(-150))}
 if(NET.role==='hub'){if(tp.endsWith('/in'))hubIn(m);return}
-if(tp.endsWith('/state')){if(!m.ts||m.ts<=NET.lastTs)return;NET.lastTs=m.ts;NET.off=Date.now()-m.ts;onState(m)}
+if(tp.endsWith('/state')){if(!m.ts||m.ts<=NET.lastTs)return;NET.lastTs=m.ts;NET.off=Date.now()-m.ts;if(NET.role==='draw')onDrawState(m);else onState(m)}
 else if(tp.includes('/out/'))onReply(m)}
 // ---------- Ship Computer: what every phone may see ----------
 function publicState(){const m=H.meet,{im,oth}=D?aliveCounts():{im:0,oth:0};
-return{ts:Date.now(),code:H.code,phase:H.phase,round:H.round,names:seats().map(nm),bday:H.bday,shown:shown(),total:total(),dead:H.dead||[],live:H.set.bar==='live',
+return{ts:Date.now(),code:H.code,phase:H.phase,round:H.round,names:seats().map(nm),bday:bdl(),bdn:bdText(),pd:SD[PORTRAIT]||null,shown:shown(),total:total(),dead:H.dead||[],live:H.set.bar==='live',
 meet:m?{id:m.id,type:m.type,step:m.step,caller:m.caller,rep:m.rep,bm:m.bm,end:m.end,vend:m.vend,crit:im>0&&oth-1<=im,voted:Object.keys(m.votes||{}).map(Number),exv:m.exv||null,ej:m.ej,tallyTxt:m.tallyTxt||''}:null,
 sab:H.sab&&H.sab.st==='active'?{end:H.sab.end}:null,win:H.phase==='over'?H.win:null,vis:H.vis||null}}
 function pubState(now){if(NET.role!=='hub'||!NET.topic)return;clearTimeout(pubState.t);const go=()=>netPub('state',publicState(),true);if(now)go();else pubState.t=setTimeout(go,150)}
@@ -2771,7 +2813,7 @@ function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 const online=()=>mode==='player'&&NET.up>0&&NS&&String(NS.code).replace(/-/g,'')===String(P.code).replace(/-/g,'').toUpperCase();
 
 // linked: talking to the Ship Computer; server: connected, Ship Computer not heard yet; connecting; fail; off: this copy can't link
-function netStatus(){if(typeof mqtt==='undefined'||!NET.topic)return 'off';if(NET.up>0)return NET.role==='hub'||online()?'linked':'server';return Date.now()-NET.t0>9000?'fail':'connecting'}
+function netStatus(){if(typeof mqtt==='undefined'||!NET.topic)return 'off';if(NET.up>0)return NET.role==='hub'||online()||(NET.role==='draw'&&NS)?'linked':'server';return Date.now()-NET.t0>9000?'fail':'connecting'}
 
 // ---------- rules ----------
 const RULES=[
@@ -2798,15 +2840,16 @@ const applyTheme=()=>{document.body.dataset.th=TH==='mid'?'':TH};
 // ---------- header + home ----------
 const LOGO=`<div class="brand"><svg viewBox="-10 -10 140 150" role="img" aria-label="Sus House logo"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 62%,#000)"/></linearGradient></defs><rect x="-6" y="2" width="132" height="132" rx="36" style="fill:color-mix(in srgb,var(--acc) 30%,#000)"/><rect x="-6" y="-6" width="132" height="132" rx="36" fill="#fff"/><rect width="120" height="120" rx="30" fill="url(#lgo)"/><path d="M79 41 V25 H88 V49" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M60 26 L94 54 V92 Q94 98 88 98 H32 Q26 98 26 92 V54 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g style="fill:color-mix(in srgb,var(--acc) 40%,#14060a)"><path d="M37 60 H57 A10 10 0 0 1 37 60 Z"/><path d="M63 60 H83 A10 10 0 0 1 63 60 Z"/><path d="M53 98 V90 a7 7 0 0 1 14 0 V98 Z"/></g><g class="pup" fill="#fff"><circle cx="53" cy="64" r="3.2"/><circle cx="79" cy="64" r="3.2"/></g></svg><div class="wm">Sus <span>House<svg class="sq" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 14 2, 22 2, 31 8 S 50 14, 60 7 S 80 1, 90 8 S 108 13, 117 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></div></div>`;
 
-function hdr(){const showBd=mode==='hub'&&H.bday>=0&&H.names[H.bday]!==undefined;
+function hdr(){const bdS=mode==='hub'?bdText():mode==='draw'?(DS.bdn||''):'';const showBd=!!bdS;
 const st=netStatus(),showNet=st!=='off'||(mode==='hub'&&H.phase!=='setup'&&!U.page)||(mode==='player'&&P.seat!=null&&!U.page);
 const PILL={linked:mode==='hub'?'Online':'Linked',server:'Waiting for Ship Computer',connecting:'Connecting…',fail:'Can’t connect',off:'Offline'};
-return `<span class="logo">Sus House</span>${showBd?`<span class="bd">Happy birthday, ${esc(nm(H.bday))}</span>`:''}<span class="sp"></span>${showNet?`<span class="net${st==='linked'?' on':''}">${PILL[st]}</span>`:''}${mode!=='home'||U.page?'<button class="btn ghost sm" data-act="mode" data-m="home">Menu</button>':''}`}
+return `<span class="logo">Sus House</span>${showBd?`<span class="bd">Happy birthday, ${esc(bdS)}</span>`:''}<span class="sp"></span>${showNet?`<span class="net${st==='linked'?' on':''}">${PILL[st]}</span>`:''}${mode!=='home'||U.page?'<button class="btn ghost sm" data-act="mode" data-m="home">Menu</button>':''}`}
 function vHome(){if(U.page==='rules')return `<div class="wrap"><div class="head"><p class="eyebrow">How to play</p><h1>The rules, in plain words</h1></div><div class="card">${rules()}</div><button class="btn full" data-act="page" data-p="">Back</button></div>`;
 const live=H.phase==='play'||H.phase==='meet';return `<div class="wrap gap-lg" style="padding-top:40px">${LOGO}
 <div class="list">
 <button class="choice p" data-act="mode" data-m="player"><span><b>I’m a player</b><span>${P.code?'Back to my role and tasks':'Join with the game code'}</span></span></button>
 <button class="choice s" data-act="mode" data-m="hub"><span><b>Ship Computer</b><span>${live?'Back to the game in progress':'Set up the game on one laptop or tablet'}</span></span></button>
+<button class="choice s d" data-act="mode" data-m="draw"><span><b>Drawing station</b><span>For the Birthday portrait laptop</span></span></button>
 </div>
 <div class="homefoot"><button class="lnk" data-act="page" data-p="rules" style="font-size:16px">How to play</button>
 <div class="themes" role="group" aria-label="Colour theme"><span>Theme</span>${THEMES.map(([k,t,a,bb])=>`<button class="thm${TH===k?' on':''}" data-act="theme" data-t="${k}" aria-label="${t}" title="${t}"><i style="--a:${a};--b:${bb}"></i></button>`).join('')}</div></div>
@@ -2827,8 +2870,8 @@ let body='';
 if(st===1)body=`<div class="card"><div class="list">${H.names.map((x,i)=>`<div class="prow">${dot(i)}<input class="in" id="nm${i}" data-name="${i}" value="${esc(x)}" placeholder="${COLORS[i][0]}" maxlength="14" aria-label="${COLORS[i][0]} player’s name"><button class="x" data-act="rm" data-i="${i}" aria-label="Remove ${COLORS[i][0]}"${I.n<=4?' disabled':''}>×</button></div>`).join('')}</div>
 ${H.sample?'<p class="sm">Sample names. Type your crew’s names over them.</p>':''}
 <button class="btn ghost" data-act="add"${I.n>=10?' disabled':''}>Add a player</button></div>
-<div class="card"><div class="opt"><div class="lb"><b>Birthday girl</b><span class="sm">Gets a banner and, if you like, a double vote.</span></div><select class="in" id="bday" style="flex:0 1 220px"><option value="-1">Nobody</option>${H.names.map((x,i)=>`<option value="${i}"${H.bday===i?' selected':''}>${esc(nm(i))}</option>`).join('')}</select></div>
-${opt('dbl','Her vote counts double',OO)}${opt('voice','Announcer voice',OO,'The Ship Computer reads meetings and ejections out loud.')}</div>`;
+<div class="card"><div class="opt"><div class="lb"><b>Birthdays</b><span class="sm">Tap everyone with a birthday. They get a banner and, if you like, a double vote.</span></div><div class="seg">${H.names.map((x,i)=>`<button class="sg${isBd(i)?' on':''}" data-act="bdtog" data-i="${i}">${esc(nm(i))}</button>`).join('')}</div></div>
+${opt('dbl','Birthday votes count double',OO)}${opt('voice','Announcer voice',OO,'The Ship Computer reads meetings and ejections out loud.')}</div>`;
 if(st===2){const cp=curPreset();body=`<div class="modes">${PRESETS.map(([k,t,d,o])=>`<button class="mode${cp===k?' on':''}" data-act="preset" data-p="${k}"${o.imp>1&&I.n<6?' disabled':''}><b>${t}</b><span>${d}</span><span class="tags">${ROLETAGS[k].map(x=>`<i>${x}</i>`).join('')}</span></button>`).join('')}</div>
 ${I.tooMany?'<p class="err">Too many roles for this many players. Switch one off below.</p>':''}
 <details class="more"${cp?'':' open'}><summary>Custom rules</summary><div>
@@ -2852,7 +2895,7 @@ if(st===4){const cp=PRESETS.find(p=>p[0]===curPreset());body=`<div class="card">
 <div><span class="mut">Game</span><b>${cp?cp[1]:'Custom rules'}</b></div>
 <div><span class="mut">Stations</span><b>${I.cnt} on, ${Math.min(s.tpp,I.cnt)} each</b></div>
 <div><span class="mut">Kill cooldown</span><b>${fmt(CDS[s.cd]*1000)}</b></div>
-<div><span class="mut">Birthday girl</span><b>${H.bday>=0&&H.bday<I.n?esc(nm(H.bday)):'Nobody'}</b></div></div></div>
+<div><span class="mut">Birthday</span><b>${bdl().length?esc(bdText()):'Nobody'}</b></div></div></div>
 ${I.tooMany?'<p class="err">Too many roles for this many players. Go back to step 2.</p>':''}
 <p class="lead">Keep this screen in the meeting room: plugged in, volume up. Everyone else plays on their phone.</p>`}
 return `<div class="wrap"><div class="head"><div class="steps" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><p class="eyebrow">Step ${st} of 4</p><h1>${titles[st-1]}</h1></div>
@@ -2873,7 +2916,7 @@ function joinUrl(){const q=new URLSearchParams();q.set('g',String(H.code).replac
 function qrSvg(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}}
 function vLobby(){return `<div class="wrap cen gap-lg">
 <div class="head cen"><p class="eyebrow">Game code</p><div class="code">${H.code}</div><p class="lead">${NET.up?'Scan with your phone camera, or open this site and type the code. Then pick your colour.':'On your phone, open this page, tap <b>I’m a player</b>, type the code and pick your colour.'}</p></div>
-${NET.up?`<div class="qr" aria-label="QR code to join">${qrSvg(joinUrl())}</div><button class="btn ghost sm" data-act="copyjoin">Copy join link for the group chat</button>`:''}
+${NET.up?`<div class="qr" aria-label="QR code to join">${qrSvg(joinUrl())}</div><button class="btn ghost sm" data-act="copyjoin">Copy join link for the group chat</button>${(H.set.mask>>PORTRAIT)&1?`<p class="sm">Drawing laptop: open this site on it, choose <b>Drawing station</b> and type this code.</p>`:''}`:''}
 <div class="chips">${seats().map(s=>`<span class="chip">${dot(s)}${COLORS[s][0]}: ${esc(nm(s))}${linked(s)?' <span class="ok">linked</span>':''}</span>`).join('')}</div>
 ${NET.up?`<p class="sm">${seats().filter(linked).length} of ${H.g.n} phones linked.</p>`:`<div class="card" style="width:min(560px,100%);text-align:left"><h3>${netStatus()==='connecting'?'Connecting to the game server…':'Phones can’t link right now'}</h3><p class="mut">${netStatus()==='off'?'This copy can’t link phones: open your own site (saljonubi.github.io/sus-house) instead.':netStatus()==='connecting'?'This takes a few seconds.':'This network may be blocking it. Try another Wi-Fi or a phone hotspot for this laptop. You can still play: players upload their codes on this screen.'}</p></div>`}
 <p class="sm">Before you start: walk everyone past the stations, show them the vents, and hand out the colour wristbands.</p>
@@ -2882,7 +2925,7 @@ ${NET.up?`<p class="sm">${seats().filter(linked).length} of ${H.g.n} phones link
 function rope(){const tot=total(),sh=shown(),pct=tot?Math.round(sh/tot*100):0;
 return `<div class="bar"><div class="pct"><b>${pct}%</b><span class="mut">tasks done · ${sh} of ${tot}${H.set.bar==='meet'?' · updates at meetings':''}</span></div>
 <div class="rope" aria-hidden="true">${Array.from({length:tot},(_,i)=>`<i class="fl${i<sh?' on':''}"></i>`).join('')}</div>${H.meet&&H.meet.gain!=null&&H.set.bar==='meet'?`<p class="sm">+${H.meet.gain} since the last meeting</p>`:''}</div>`}
-const pcard=s=>{const bm=H.meet&&H.meet.bm===s;return `<div class="pc${H.dead[s]?' dead':''}${bm?' mute':''}"><span class="av">${dot(s)}${bm?'<span class="mk" title="Blackmailed">M</span>':''}</span><span class="nm">${esc(nm(s))}</span>${s===H.bday?'<span class="bdg">Birthday</span>':''}</div>`};
+const pcard=s=>{const bm=H.meet&&H.meet.bm===s;return `<div class="pc${H.dead[s]?' dead':''}${bm?' mute':''}"><span class="av">${dot(s)}${bm?'<span class="mk" title="Blackmailed">M</span>':''}</span><span class="nm">${esc(nm(s))}</span>${isBd(s)?'<span class="bdg">Birthday</span>':''}</div>`};
 function vPlay(){const emOn=H.set.em>0;return `<div class="wrap wide">
 <div class="top"><div class="head"><p class="eyebrow">Round ${H.round}</p><h1>Ship Computer</h1></div><p class="sm">Game ${H.code}${NET.up?` · ${seats().filter(linked).length} of ${H.g.n} phones linked`:''}</p></div>
 ${rope()}
@@ -2908,7 +2951,7 @@ ${m.type==='body'?`<div class="card"><h2>Who found the body?</h2><div class="til
 if(m.step==='talk')return `<div class="wrap wide"><div class="top"><div class="head"><p class="eyebrow">${m.rep!=null?`${esc(nm(m.rep))} found the body`:head}</p><div class="big">Discuss</div><p class="lead">Where was everyone? Who did a visual task in front of you?</p></div><div class="tm" data-end="${m.end}">${fmt(m.end-Date.now())}</div></div>
 ${alerts()}${rope()}<div class="crew">${seats().map(pcard).join('')}</div>
 <button class="btn pri full" data-act="tovote">Start the vote now</button></div>`;
-if(m.step==='vote'){const b=H.bday;const dbl=H.set.dbl&&b>=0&&b<H.g.n&&!H.dead[b]?` ${esc(nm(b))}’s finger counts twice. Birthday rules.`:'';
+if(m.step==='vote'){const bl=bdl().filter(b=>b<H.g.n&&!H.dead[b]);const dbl=H.set.dbl&&bl.length?` ${esc(andJoin(bl.map(nm)))}: ${bl.length>1?'your fingers count':'your finger counts'} twice. Birthday rules.`:'';
 const nv=Object.keys(m.votes||{}).length,live=NET.up>0;
 return `<div class="wrap"><div class="top"><div class="head"><div class="big">Vote</div><p class="lead">${live?'Vote on your phones. Dead players don’t vote.':'Count down, then everyone alive points at who they think it is. Dead players don’t vote.'}${dbl}</p></div>${live&&m.vend?`<div class="tm" data-end="${m.vend}">${fmt(m.vend-Date.now())}</div>`:''}</div>
 ${alerts()}${live?`<div class="card cen"><div class="big">${nv} of ${al.length}</div><p class="mut">votes in. Results show as soon as everyone has voted.</p></div>`:''}
@@ -2932,7 +2975,7 @@ if(D.exe>=0&&s===D.exeT&&!H.dead[D.exe]&&!exeIsJester())return{verdict:'was not 
 return{verdict:'was not The Impostor.'}}
 function vOver(){const w=H.win;const title={crew:'Crewmates win',imp:H.g.imp>1?'Impostors win':'Impostor wins',jester:'Jester wins',exe:'Executioner wins',none:'Game over'}[w.w]||'Game over';
 const cnt=(list,s)=>list.filter(k=>k.split('-')[0]===String(s)).length;
-return `<div class="wrap"><div class="win ${w.w==='exe'?'jester':w.w}"><h1>${title}</h1><p>${esc(w.why)}</p>${H.bday>=0&&H.bday<H.g.n?`<p>Happy birthday, ${esc(nm(H.bday))}.</p>`:''}</div>
+return `<div class="wrap"><div class="win ${w.w==='exe'?'jester':w.w}"><h1>${title}</h1><p>${esc(w.why)}</p>${bdl().length?`<p>Happy birthday, ${esc(bdText())}.</p>`:''}</div>
 <div class="card"><h2>Who was who</h2><div>${seats().map(s=>{const r=D.roles[s];
 return `<div class="rvr">${dot(s)}<b>${esc(nm(s))}</b><span class="rl${r==='imp'?' imp':''}" style="--rc:${ROLES[r].c}">${ROLES[r].t}</span><span class="sm">${isCrew(s)?`${cnt(H.done,s)} of ${D.tpp} tasks done`:`${cnt(H.fake,s)} tasks faked`}${r==='exe'&&D.exeT>=0?`, target ${esc(nm(D.exeT))}`:''}${H.dead[s]?', died':''}</span></div>`}).join('')}</div></div>
 <div class="row2"><button class="btn pri" data-act="again">Play again with new roles</button><button class="btn ghost" data-act="tosetup">Pick the next game</button></div></div>`}
@@ -3010,7 +3053,7 @@ m.step='eject';save();render();scrollTo(0,0);setTimeout(()=>beep(140,.5,'sine',.
 if(s<0)say('No one was thrown in. Skipped.');else say(`${nm(s)} ${ex.verdict} ${ex.win?'':`${left} impostor${left===1?' remains':'s remain'}.`}`,2600)}
 function startVote(){const m=H.meet;m.step='vote';m.votes={};m.vend=Date.now()+H.set.vtime*1000;save();render();say(NET.up?'Time to vote. Vote on your phones.':'Time to vote.')}
 function tally(){const m=H.meet;if(!m||m.step!=='vote')return;const cnt={};
-Object.entries(m.votes||{}).forEach(([v,t])=>{const w=H.set.dbl&&+v===H.bday?2:1;cnt[t]=(cnt[t]||0)+w});
+Object.entries(m.votes||{}).forEach(([v,t])=>{const w=H.set.dbl&&isBd(+v)?2:1;cnt[t]=(cnt[t]||0)+w});
 const ks=Object.keys(cnt);if(!ks.length)return;
 let best=null,top=-1,tie=false;ks.forEach(k=>{if(cnt[k]>top){top=cnt[k];best=+k;tie=false}else if(cnt[k]===top)tie=true});
 m.tallyTxt=ks.sort((x,y)=>cnt[y]-cnt[x]).map(k=>`${+k<0?'Skip':nm(+k)} ${cnt[k]}`).join(' · ');
@@ -3128,17 +3171,118 @@ else if(left<=0){box.classList.remove('wait');t.textContent='Kill ready';bar.sty
 else{box.classList.remove('wait');t.textContent=fmt(left);bar.style.width=(left/cd*100)+'%';box.classList.remove('ready')}}
 const isImpPhone=()=>mode==='player'&&PG&&PD&&P.seat!=null&&P.seat<PG.n&&PD.roles[P.seat]==='imp';
 
-function render(){document.body.dataset.mode=mode;applyTheme();const pm=mode==='player'&&!U.page&&PG&&P.seat!=null&&P.seat<PG.n&&!(P.dead&&!P.ghost)&&!(online()&&(NS.phase==='meet'||NS.phase==='over'));document.body.classList.toggle('ph',!!pm);hd.innerHTML=hdr();app.innerHTML=mode==='hub'&&!U.page?vHub():mode==='player'?vPlayer():vHome();renderOv();if(isImpPhone())updCool(Date.now());syncNet()}
+// ---------- Drawing station: the Birthday portrait on a spare laptop or tablet ----------
+// Pick your name, draw for 30 seconds, and the digits only show if there's a real drawing.
+// Every portrait is kept on this device's "wall" for the birthday people.
+let DS=store.get('sus-draw');if(!DS||typeof DS!=='object')DS={};
+const saveDS=()=>store.set('sus-draw',DS);
+const DR={phase:'pick',who:null,lock:false,live:false,strokes:0,len:0,bb:null,end:0,iv:0,hideT:0,cdT:[],last:null,wipeArm:0,err:'',res:null,pen:'#1b1b1f'};
+const PENS=['#1b1b1f','#ef3340','#4a78ff','#25c35c','#ff8c1a','#a066ff'];
+const DRAW_MS=30000;
+const WALL_K='sus-wall';
+function wallGet(){try{const a=JSON.parse(localStorage.getItem(WALL_K));return Array.isArray(a)?a:[]}catch(e){return []}}
+function wallSet(a){try{localStorage.setItem(WALL_K,JSON.stringify(a));return true}catch(e){return false}}
+function dNames(){if(Array.isArray(DS.names)&&DS.names.length)return DS.names;return COLORS.slice(0,Math.min(10,Math.max(4,DS.n||6))).map(c=>c[0])}
+const dDigits=()=>Array.isArray(DS.pd)&&DS.pd.length===3?DS.pd:SD[PORTRAIT];
+const dBd=()=>(Array.isArray(DS.bd)?DS.bd:[]).filter(i=>i>=0&&i<dNames().length);
+function dPrompt(i){const nn=dNames(),bd=dBd();if(!bd.length)return 'Draw one of the birthday people';
+if(bd.includes(i)){const o=bd.filter(x=>x!==i).map(x=>nn[x]);return o.length?`Draw ${andJoin(o)}`:'Draw a self-portrait'}
+return `Draw ${bd.map(x=>nn[x]).join(' or ')}`}
+function onDrawState(s){if(Array.isArray(s.names)&&s.names.length){DS.names=s.names;DS.n=s.names.length}
+DS.bd=Array.isArray(s.bday)?s.bday:[];DS.bdn=s.bdn||'';if(Array.isArray(s.pd))DS.pd=s.pd;DS.ready=true;saveDS();NS=s;
+if(DR.lock)hd.innerHTML=hdr();else render()}
+
+function vDraw(){
+if(!DS.ready){const st=DS.code?netStatus():'off';
+const msg=!DS.code?'':st==='fail'?'Can’t reach the server from here. Use colours instead, it works the same.':st==='server'?'Connected. Waiting for the Ship Computer to start the game…':'Connecting…';
+return `<div class="wrap"><div class="head"><p class="eyebrow">Drawing station</p><h1>Birthday portrait</h1><p class="lead">Leave this on the dining table, plugged in. Type the game code from the Ship Computer once so the station knows everyone’s names. It keeps them for the next games.</p></div>
+<div class="card"><input class="in" id="dcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Game code, like ABCD-EFGH2" value="${esc(DS.code||'')}">
+<button class="btn pri full" data-act="dload">Load names</button>
+${DR.err?`<p class="err">${esc(DR.err)}</p>`:msg?`<p class="sm">${msg}</p>`:''}
+<button class="lnk" data-act="dcolours">No signal? Use colours instead</button></div>
+<button class="lnk" data-act="mode" data-m="home">Back</button></div>`}
+const nn=dNames(),bd=dBd();
+if(DR.phase==='ready'&&DR.who!=null){const i=DR.who;return `<div class="wrap"><div class="card dready" style="--c:${COLORS[i][1]}"><p class="eyebrow">${esc(nn[i])}</p><h1>${esc(dPrompt(i))}</h1>
+<p class="lead">Switch to your wrong hand. You get 30 seconds and the timer can’t be stopped. Use the whole page: scribbles don’t count.</p>
+<button class="btn pri full" data-act="dgo">Start drawing</button><button class="lnk" data-act="dback">Not you? Go back</button></div></div>`}
+if(DR.phase==='draw'){const i=DR.who;return `<div class="dstage"><div class="dtop"><span class="dwho"><span class="dot" style="--c:${COLORS[i][1]}"></span>${esc(nn[i])}</span><span class="dprompt">${esc(dPrompt(i))}, wrong hand</span><span class="dtime" id="dtime">0:30</span></div>
+<div class="dcvw"><canvas id="dcv" class="dcv" width="800" height="600" aria-label="Drawing area"></canvas><div class="dcount" id="dcount">3</div></div>
+<div class="dtools">${PENS.map((c,k)=>`<button class="pen${k===0?' on':''}" data-pen="${c}" style="--p:${c}" aria-label="Pen colour ${k+1}"></button>`).join('')}<button class="btn" id="dclear">Clear</button></div></div>`}
+if(DR.phase==='result'&&DR.res){const r=DR.res,i=DR.who;
+if(r.ok){const d=dDigits();return `<div class="wrap"><div class="card dres"><p class="eyebrow">Nice work, ${esc(nn[i])}</p><img class="dthumb" src="${r.img}" alt="Your portrait">
+<h2>Your digits</h2><div class="ddig">${['A','B','C'].map((L,k)=>`<div><span>${L}</span><b>${d[k]}</b></div>`).join('')}</div>
+<p class="lead">Your phone tells you what order to type them in. This screen hides in <span data-end="${DR.hide}">0:25</span>.</p>
+<button class="btn pri full" data-act="dback">Done</button></div></div>`}
+return `<div class="wrap"><div class="card dres"><p class="eyebrow">Time’s up</p><h1>That’s not a portrait</h1><img class="dthumb" src="${r.img}" alt="Your drawing">
+<p class="lead">The station wants a real drawing: more lines, spread across the page. No digits this time.</p>
+<div class="row2"><button class="btn pri" data-act="dgo">Try again</button><button class="btn" data-act="dback">Back</button></div></div></div>`}
+if(DR.phase==='wall'){const w=wallGet();return `<div class="wrap"><div class="head"><p class="eyebrow">Drawing station</p><h1>Portrait wall</h1><p class="lead">${w.length?`${w.length} portrait${w.length>1?'s':''} so far. Tap one to download it.`:'No portraits yet.'}</p></div>
+${w.length?`<div class="wall">${w.map((p,k)=>`<a class="wcell" href="${p.img}" download="portrait-${k+1}-${String(p.n).replace(/[^A-Za-z0-9]+/g,'-')}.png"><img src="${p.img}" alt="Portrait by ${esc(p.n)}"><span><span class="dot" style="--c:${p.c}"></span>${esc(p.n)}</span></a>`).join('')}</div>`:''}
+<div class="row2"><button class="btn pri" data-act="dwalldl"${w.length?'':' disabled'}>Download the whole wall</button><button class="btn" data-act="dback">Back</button></div>
+${w.length?`<button class="lnk" data-act="dwipe">${DR.wipeArm?'Tap again to delete every portrait':'Delete all portraits'}</button>`:''}</div>`}
+const who=bd.length?bd.map(x=>nn[x]).join(' or '):'one of the birthday people';const wn=wallGet().length;
+return `<div class="wrap"><div class="head"><p class="eyebrow">Drawing station</p><h1>Birthday portrait</h1><p class="lead">Tap your name, then draw ${esc(who)} with your wrong hand. You get 30 seconds.</p></div>
+<div class="dpick">${nn.map((x,i)=>`<button class="dname" data-act="dwho" data-i="${i}"><span class="dot" style="--c:${COLORS[i][1]}"></span>${esc(x)}</button>`).join('')}</div>
+<button class="btn full" data-act="dwall">Portrait wall${wn?` (${wn})`:''}</button>
+<div class="homefoot"><button class="lnk" data-act="dreset">Change game code</button><button class="lnk" data-act="mode" data-m="home">Leave the station</button></div></div>`}
+
+function dStop(){clearInterval(DR.iv);DR.iv=0;DR.cdT.forEach(clearTimeout);DR.cdT=[];DR.live=false;DR.lock=false}
+function dStart(){dStop();clearTimeout(DR.hideT);DR.phase='draw';DR.res=null;DR.strokes=0;DR.len=0;DR.bb=null;DR.last=null;DR.pen=PENS[0];render();scrollTo(0,0);DR.lock=true;dInit();
+const c=$('#dcount');[3,2,1].forEach((n,k)=>DR.cdT.push(setTimeout(()=>{if(c)c.textContent=n;beep(660,.12,'triangle')},k*900)));
+DR.cdT.push(setTimeout(()=>{if(c){c.textContent='Draw!';}beep(990,.25,'triangle');DR.live=true;DR.end=Date.now()+DRAW_MS;DR.iv=setInterval(dTick,100);DR.cdT.push(setTimeout(()=>c&&c.classList.add('off'),500))},2700))}
+function dInit(){const cv=$('#dcv');if(!cv)return;const cx=cv.getContext('2d');DR.cv=cv;DR.cx=cx;
+const blank=()=>{cx.fillStyle='#fff';cx.fillRect(0,0,800,600)};blank();cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=7;
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*600/r.height]};
+const grow=p=>{const b=DR.bb;DR.bb=b?[Math.min(b[0],p[0]),Math.min(b[1],p[1]),Math.max(b[2],p[0]),Math.max(b[3],p[1])]:[p[0],p[1],p[0],p[1]]};
+cv.addEventListener('pointerdown',e=>{if(!DR.live)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=pt(e);DR.last=p;DR.strokes++;cx.fillStyle=DR.pen;cx.beginPath();cx.arc(p[0],p[1],3.5,0,Math.PI*2);cx.fill();grow(p)});
+cv.addEventListener('pointermove',e=>{if(!DR.live||!DR.last)return;e.preventDefault();const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];cx.strokeStyle=DR.pen;
+for(const ev of (evs.length?evs:[e])){const p=pt(ev),l=DR.last;cx.beginPath();cx.moveTo(l[0],l[1]);cx.lineTo(p[0],p[1]);cx.stroke();DR.len+=Math.hypot(p[0]-l[0],p[1]-l[1]);grow(p);DR.last=p}});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{DR.last=null}));
+document.querySelectorAll('.pen').forEach(b=>b.addEventListener('click',()=>{DR.pen=b.dataset.pen;document.querySelectorAll('.pen').forEach(x=>x.classList.toggle('on',x===b))}));
+const cl=$('#dclear');if(cl)cl.addEventListener('click',()=>{if(!DR.live)return;blank();DR.strokes=0;DR.len=0;DR.bb=null;DR.last=null})}
+function dTick(){const rem=DR.end-Date.now(),t=$('#dtime');if(t){t.textContent=fmt(rem);const hot=rem<=5000;if(hot&&!t.classList.contains('hot'))t.classList.add('hot');
+const s=Math.ceil(rem/1000);if(hot&&s>0&&s!==DR.lastS){DR.lastS=s;beep(520,.08,'square')}}
+if(rem<=0)dFinish()}
+function dFinish(){const i=DR.who,cv=DR.cv;dStop();DR.last=null;beep(330,.5,'sawtooth');
+const b=DR.bb,ok=DR.len>=1100&&DR.strokes>=3&&!!b&&(b[2]-b[0])>=200&&(b[3]-b[1])>=150;
+let img='';try{img=cv.toDataURL('image/png')}catch(e){}
+if(ok&&img){const w=wallGet(),nn=dNames();w.push({n:nn[i],c:COLORS[i][1],t:Date.now(),img});if(!wallSet(w)){let jpg='';try{jpg=cv.toDataURL('image/jpeg',.7)}catch(e){}w[w.length-1].img=jpg;if(!jpg||!wallSet(w))toast('The wall is full. Download it, then delete some.')}}
+DR.res={ok,img};DR.phase='result';
+if(ok){DR.hide=Date.now()+25000;clearTimeout(DR.hideT);DR.hideT=setTimeout(()=>{if(mode==='draw'&&DR.phase==='result'){DR.phase='pick';DR.res=null;render()}},25000)}
+render()}
+async function dWallDownload(){const w=wallGet();if(!w.length)return;const cols=Math.min(3,w.length),rows=Math.ceil(w.length/cols),CW=400,CH=300,G=28,L=44,T=130;
+const cv=document.createElement('canvas');cv.width=G+cols*(CW+G);cv.height=T+rows*(CH+L+G)+G;const cx=cv.getContext('2d');
+cx.fillStyle='#fff6ea';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#1b1b1f';cx.textAlign='center';cx.font='800 46px Inter, sans-serif';
+cx.fillText(DS.bdn?`Happy birthday, ${DS.bdn}`:'Happy birthday',cv.width/2,72);cx.font='600 22px Inter, sans-serif';cx.fillStyle='#6b6b76';cx.fillText('Sus House portrait wall',cv.width/2,108);
+const imgs=await Promise.all(w.map(p=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=p.img})));
+imgs.forEach((im,k)=>{const x=G+(k%cols)*(CW+G),y=T+Math.floor(k/cols)*(CH+L+G);cx.fillStyle='#fff';cx.fillRect(x,y,CW,CH);if(im)cx.drawImage(im,x,y,CW,CH);cx.strokeStyle='#e4dccf';cx.lineWidth=2;cx.strokeRect(x,y,CW,CH);
+cx.fillStyle=w[k].c||'#888';cx.beginPath();cx.arc(x+16,y+CH+26,9,0,Math.PI*2);cx.fill();cx.fillStyle='#1b1b1f';cx.textAlign='left';cx.font='700 22px Inter, sans-serif';cx.fillText(w[k].n,x+34,y+CH+34)});
+const a=document.createElement('a');a.download='portrait-wall.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+const DACT={
+dload:()=>{const v=($('#dcode')||{}).value||'';const c=v.toUpperCase().replace(/[^A-Z0-9]/g,'');const g=decode(c);
+if(!g){DR.err='That code doesn’t look right. Copy it from the Ship Computer.';render();return}
+DR.err='';DS={code:c.slice(0,4)+'-'+c.slice(4),n:g.n};saveDS();render()},
+dcolours:()=>{DS.ready=true;DS.n=DS.n||6;saveDS();render()},
+dreset:()=>{DS={};saveDS();DR.phase='pick';render()},
+dwho:b=>{DR.who=+b.dataset.i;DR.phase='ready';render();scrollTo(0,0)},
+dgo:()=>{if(DR.who!=null)dStart()},
+dback:()=>{dStop();clearTimeout(DR.hideT);DR.phase='pick';DR.res=null;render();scrollTo(0,0)},
+dwall:()=>{DR.phase='wall';render();scrollTo(0,0)},
+dwalldl:()=>{dWallDownload()},
+dwipe:()=>{if(!DR.wipeArm){DR.wipeArm=Date.now()+4000;render();return}DR.wipeArm=0;wallSet([]);render()}};
+function render(){document.body.dataset.mode=mode;applyTheme();if(mode==='draw'&&DR.lock){hd.innerHTML=hdr();return}const pm=mode==='player'&&!U.page&&PG&&P.seat!=null&&P.seat<PG.n&&!(P.dead&&!P.ghost)&&!(online()&&(NS.phase==='meet'||NS.phase==='over'));document.body.classList.toggle('ph',!!pm);hd.innerHTML=hdr();app.innerHTML=mode==='hub'&&!U.page?vHub():mode==='player'?vPlayer():mode==='draw'?vDraw():vHome();renderOv();if(isImpPhone())updCool(Date.now());syncNet()}
 // ---------- events ----------
 const ACT={
-mode:b=>{mode=b.dataset.m;U.page='';U.modal=null;save();render();scrollTo(0,0)},
+...DACT,
+mode:b=>{dStop();clearTimeout(DR.hideT);DR.phase='pick';DR.res=null;mode=b.dataset.m;U.page='';U.modal=null;save();render();scrollTo(0,0)},
 page:b=>{U.page=b.dataset.p;render();scrollTo(0,0)},
 theme:b=>{TH=b.dataset.t;store.set('sus-theme',TH);render()},
 step:b=>{H.step=Math.min(4,Math.max(1,(H.step||1)+(+b.dataset.d)));save();render();scrollTo(0,0)},
 set:b=>{const k=b.dataset.k;H.set[k]=JSON.parse(b.dataset.v);if(k==='imp'&&H.set.imp<2)H.set.chaos=false;save();render()},
+bdtog:b=>{const i=+b.dataset.i,l=bdl();H.bday=l.includes(i)?l.filter(x=>x!==i):[...l,i].sort((a,b)=>a-b);save();render()},
 preset:b=>{const p=PRESETS.find(x=>x[0]===b.dataset.p);Object.assign(H.set,p[3]);save();render()},
 add:()=>{H.names.push('');save();render();const e=$('#nm'+(H.names.length-1));e&&e.focus()},
-rm:b=>{const i=+b.dataset.i;if(H.names.length<=4)return;H.names.splice(i,1);if(H.bday===i)H.bday=-1;else if(H.bday>i)H.bday--;if(H.names.length<6){H.set.imp=1;H.set.chaos=false}save();render()},
+rm:b=>{const i=+b.dataset.i;if(H.names.length<=4)return;const bl0=bdl();H.names.splice(i,1);H.bday=bl0.filter(x=>x!==i).map(x=>x>i?x-1:x);if(H.names.length<6){H.set.imp=1;H.set.chaos=false}save();render()},
 cards:()=>{H.view='cards';render();scrollTo(0,0)},
 back:()=>{H.view=H.phase==='lobby'?'lobby':'setup';render()},
 rekey:()=>{H.key=1000+Math.floor(Math.random()*9000);derive();save();render();toast('New digits made')},
@@ -3205,7 +3349,7 @@ if(t.dataset.name!=null){H.names[+t.dataset.name]=t.value;H.sample=false;save()}
 if(t.id==='code'){let v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);if(v.length>4)v=v.slice(0,4)+'-'+v.slice(4);t.value=v;U.code=v;U.err=''}});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.name!=null)render();
-if(t.id==='bday'){H.bday=+t.value;save();render()}
+
 if(t.id==='dkey'){const k=Math.round(+t.value);if(k>=1000&&k<=9999){H.key=k;derive();save();render();toast('Digit set '+k)}else{t.value=H.key;toast('Use a number from 1000 to 9999')}}
 if(t.dataset.mask!=null){H.set.mask^=1<<+t.dataset.mask;save();render()}
 if(t.dataset.done!=null){const x=+t.dataset.done;P.done=P.done.includes(x)?P.done.filter(y=>y!==x):[...P.done,x];save();render()}});
@@ -3235,19 +3379,21 @@ if(mode==='hub'&&H.phase==='meet'&&H.meet&&H.meet.step==='talk'&&now>=H.meet.end
 document.querySelectorAll('[data-end]').forEach(el=>{el.textContent=fmt(+el.dataset.end-now)});
 if(U.endArm&&now>U.endArm){U.endArm=0;render()}
 if(U.leaveArm&&now>U.leaveArm){U.leaveArm=0;render()}
+if(DR.wipeArm&&now>DR.wipeArm){DR.wipeArm=0;if(mode==='draw')render()}
 if(mode==='player'&&PD&&P.seat!=null&&P.seat<PG.n){if(U.tools&&now>U.tools){U.tools=0;if(U.tab==='role')render()}}
 if(isImpPhone())updCool(now);
 if(mode==='hub'&&H.phase==='meet'&&H.meet&&H.meet.step==='vote'&&H.meet.vend&&now>=H.meet.vend){H.meet.vend=0;if(Object.keys(H.meet.votes||{}).length)tally();else save()}
-if(NET.role&&NET.role!=='hub'&&NET.up&&now-NET.hello>25000){NET.hello=now;netSend({t:'hello'})}
+if(NET.role&&NET.role!=='hub'&&NET.role!=='draw'&&NET.up&&now-NET.hello>25000){NET.hello=now;netSend({t:'hello'})}
 U.last=now}
 
 function start(data){if(data&&data.mode){mode=data.mode;H=data.H||H;P=data.P||P}
 else{mode=store.get('sus-mode')||'home';H=store.get('sus-hub')||defHub();P=store.get('sus-player')||{}}
-if(!H||H.v!==V||!H.set||!H.names){const old=H&&H.names?H:null;H=defHub();if(old){H.names=old.names.slice(0,10);H.sample=!!old.sample;H.bday=typeof old.bday==='number'?old.bday:0;if(old.key)H.key=old.key}}
+if(!H||H.v!==V||!H.set||!H.names){const old=H&&H.names?H:null;H=defHub();if(old){H.names=old.names.slice(0,10);H.sample=!!old.sample;H.bday=normBday(old.bday,old.names);if(old.key)H.key=old.key}}
 if(!P||typeof P!=='object'||P.v!==V)P={v:V,done:[]};if(!Array.isArray(P.done))P.done=[];
 if(H.phase!=='setup'&&!H.g)H.phase='setup';
 if(H.phase==='over'&&!H.win)H.phase='setup';
 if(!Array.isArray(H.fake))H.fake=[];
+if(!Array.isArray(H.bday))H.bday=normBday(H.bday,H.names);
 const jg=QS.get('g');if(jg&&decode(jg)){const c=jg.toUpperCase().replace(/[^A-Z0-9]/g,''),pretty=c.slice(0,4)+'-'+c.slice(4);mode='player';U.page='';if(String(P.code||'').replace(/-/g,'')!==c)P={v:V,code:pretty,seat:null,done:[],dead:false,ghost:false,cdFrom:null,shot:false,buzz:false};U.code=pretty;
 try{const q=new URLSearchParams(location.search);q.delete('g');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}catch(e){}}
 derive();render();setInterval(tick,200)}
