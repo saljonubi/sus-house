@@ -339,6 +339,12 @@ body.ph{padding-bottom:110px}
 .ks.cur{border-color:var(--acc)}
 .ks span{font-weight:800;color:var(--mut)}
 .ks b{font:800 52px/1 Inter,sans-serif;min-height:52px}
+.rpc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rpc .btn{flex:0 0 auto}
+.rpo{border-top:6px solid var(--rc);display:grid;gap:12px}
+.rpo h3{margin:6px 0 0;font-size:17px}
+.rph{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rpt{font:800 26px Inter,sans-serif;color:var(--rc)}
 </style>
 <header class="hd" id="hd"><span class="logo">Sus House</span></header>
 <main id="app"><div class="wrap"><p class="mut">Loading the game…</p></div></main>
@@ -3142,6 +3148,7 @@ function pAlarm(){if(!online()||!NS.sab||NS.phase!=='play')return '';return `<di
 function vPModal(){const m=U.pm,box2=(t,b,cls)=>`<div class="mod${cls?' '+cls:''}" role="dialog" aria-modal="true"><div class="mh"><h2>${t}</h2><button class="x" data-act="pclose" aria-label="Close">×</button></div>${b}</div>`;
 if(m.k==='rep'){const al=(NS.names||[]).map((x,i)=>i).filter(i=>i!==P.seat&&!(NS.dead&&NS.dead[i]));
 return box2('Whose body did you find?',`<div class="tiles">${al.map(i=>`<button class="tile" data-act="prepgo" data-s="${i}">${dot(i)}<span>${pname(i)}</span></button>`).join('')}</div><p class="sm">Everyone’s phone will buzz and the meeting starts on the Ship Computer.</p>`)}
+if(m.k==='kill'||m.k==='shot'||m.k==='bm'){const T={kill:'Who did you kill?',shot:'Who did you shoot?',bm:'Who do you want to blackmail?'}[m.k];return box2(T,rpPicker(m,online()))}
 if(m.step==='pad'&&m.t!=null)return box2(esc(TASKS[m.t][0]),`<p class="sm">Type the digits from pieces A, B and C.</p><div class="kd3" aria-live="polite">${[0,1,2].map(k=>`<div class="ks${k===m.d.length?' cur':''}"><span>${'ABC'[k]}</span><b>${m.d[k]!=null?m.d[k]:''}</b></div>`).join('')}</div><div class="kp">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-act="pkey" data-v="${k}">${k}</button>`).join('')}<button data-act="pdel">Del</button><button data-act="pkey" data-v="0">0</button><button class="go" data-act="psend"${m.d.length<3?' disabled':''}>Upload</button></div>`);
 if(m.step==='pad')return box2('Upload a code',`<p class="sm">The 3 digits in your order, from any one of your stations.</p><div class="kd" aria-live="polite">${(m.d+'___').slice(0,3)}</div><div class="kp">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-act="pkey" data-v="${k}">${k}</button>`).join('')}<button data-act="pdel">Del</button><button data-act="pkey" data-v="0">0</button><button class="go" data-act="psend"${m.d.length<3?' disabled':''}>Upload</button></div>`);
 if(m.step==='wait')return box2('Uploading…','<div class="prog"><i></i></div>');
@@ -3167,6 +3174,32 @@ if(r==='engineer')h+=`<div class="card"><h2>Vents</h2><p class="mut">You can use
 if(r==='jester')h+=`<div class="card"><h2>Be sus</h2><p class="mut">Hang around bodies, fumble your alibi, vote strangely. Getting thrown in the pool is a win. Getting killed is a loss.</p></div>`;
 if(r==='exe'&&PD.exeT>=0)h+=`<div class="card"><h2>Your target: ${on?pname(PD.exeT):COLORS[PD.exeT][0]}</h2><p class="mut">Build a case against them: say you saw them near a body. If they die another way, you become a Jester.</p></div>`;
 return h}
+// Role panel on the Tasks tab. Every phone shows the same cover card; it opens for 30 seconds.
+const RP_MS=30000;
+function rpCard(r,s,on,play){
+if(!(U.rp>Date.now()))return `<div class="card rpc"><div><h2>Your role panel</h2><p class="sm">Everyone has this card. Open it where nobody can see your screen.</p></div><button class="btn alt" data-act="rpshow">Show for 30 seconds</button></div>`;
+const R=ROLES[r],out=P.dead,nmOf=i=>on?pname(i):COLORS[i][0],rnd=on&&NS?NS.round||1:1;
+const tally=(list,word)=>list.length?`<div class="sil">${list.map(k=>`<span class="chip">${k.s>=0?dot(k.s)+nmOf(k.s):'<b style="padding-left:6px">Someone</b>'}<span class="sm">round ${k.r}</span></span>`).join('')}</div>`:`<p class="sm">No ${word} yet.</p>`;
+let h=`<div class="card rpo" style="--rc:${R.c}"><div class="rph"><span class="rpt">${R.t}</span><button class="lnk" data-act="rphide">Hide now</button></div>`;
+if(r==='imp'){const kills=P.kills||[];
+h+=out?'<p class="mut">You’re out. No more kills.</p>':`<h3>Kill cooldown</h3><div class="cd" id="cd"><i id="cdi"></i><span id="cdt">…</span></div><button class="btn pri full" data-act="killask">I just killed someone</button>`;
+h+=`<h3>Your kills: ${kills.length}</h3>${tally(kills,'kills')}${kills.length?'<button class="lnk" data-act="killundo">Undo the last one</button>':''}`;
+if(!out){const sabUsed=P.sabRound===rnd,bmUsed=P.bmRound===rnd;
+h+=`<h3>Sabotage</h3>${on?`<button class="btn alt full" data-act="sabgo"${!play||sabUsed?' disabled':''}>${sabUsed?'Reactor sabotaged this round':'Sabotage the reactor'}</button><p class="sm">Every phone alarms 15 to 40 seconds later. Once per round. You can also switch off the lights in the downstairs lounge or playroom once a round.</p>`:`<p class="mut">Upload <b>${PD.sab}</b> at the Ship Computer. Once per round.</p>`}`;
+if(PG.sil)h+=`<h3>Blackmail</h3>${on?`<button class="btn alt full" data-act="bmask"${!play||bmUsed?' disabled':''}>${bmUsed?'Blackmail used this round':'Blackmail someone'}</button><p class="sm">They get an M at the next meeting and can’t talk. Once per round, never the same person twice in a row.</p>`:`<div class="sil">${PD.roles.map((x,i)=>i===s?'':`<span class="chip">${dot(i)}${COLORS[i][0]} <b>${PD.sil[i]}</b></span>`).join('')}</div><p class="sm">Upload their code at the Ship Computer.</p>`}`}}
+else if(r==='sheriff'){const shots=P.shots||[];
+h+=out?'<p class="mut">You’re out.</p>':`<h3>Your shot</h3><div class="cd${P.shot?'':' ready'}"><span>${P.shot?'Used this round':'Loaded'}</span></div>${P.shot?'<p class="sm">It reloads at the next round.</p>':'<button class="btn pri full" data-act="shotask">I just used my shot</button>'}`;
+h+=`<h3>Your shots: ${shots.length}</h3>${tally(shots,'shots')}${shots.length?'<button class="lnk" data-act="shotundo">Undo the last one</button>':''}`}
+else if(r==='engineer')h+=`<p class="mut">You can use the vents like the impostor. Anyone who sees you vent will think you’re the impostor, so be careful. Your tasks are real.</p>`;
+else if(r==='jester')h+=`<p class="mut">You win if the group votes you out. Act a bit sus, not too sus. Getting killed is a loss. Your tasks are fake.</p>`;
+else if(r==='exe'){const tg=PD.exeT,gone=on&&NS&&NS.dead&&tg>=0&&NS.dead[tg];
+h+=tg>=0?`<h3>Your target</h3><p class="chip">${dot(tg)}${nmOf(tg)}</p><p class="mut">${gone?'Your target is out another way, so you’re now a Jester: get yourself voted out.':'Get them voted out. They’re not the impostor, so you’ll have to lie.'}</p>`:''}
+else{const n=PD.tasks[s].filter(x=>P.done.includes(x)).length;h+=`<p class="mut">No powers. Finish your tasks, report bodies, and vote smart.</p><h3>Your tasks: ${n} of ${PD.tasks[s].length} done</h3>`}
+return h+'</div>'}
+function rpPicker(m,on){const nmOf=i=>on?pname(i):COLORS[i][0];
+const al=PD.roles.map((x,i)=>i).filter(i=>i!==P.seat&&!(on&&NS&&NS.dead&&NS.dead[i])&&!(m.k!=='shot'&&!PG.chaos&&PD.roles[i]==='imp'));
+const T={kill:'Who did you kill?',shot:'Who did you shoot?',bm:'Who do you want to blackmail?'}[m.k],A={kill:'killgo',shot:'shotgo',bm:'bmgo'}[m.k];
+return `<div class="tiles">${al.map(i=>`<button class="tile" data-act="${A}" data-s="${i}">${dot(i)}<span>${nmOf(i)}</span></button>`).join('')}</div>${m.k==='bm'?'':`<button class="lnk" data-act="${A}" data-s="-1">Skip the name</button>`}`}
 function vMain(){const s=P.seat,r=PD.roles[s],R=ROLES[r],fake=!TASKROLE(r),t=U.tab,on=online();
 if(on&&NS.phase==='meet')return vPMeet();
 if(on&&NS.phase==='over')return vPOver();
@@ -3177,6 +3210,7 @@ ${on&&NS.phase==='lobby'?'<div class="gnote">You’re in. Check your role, then 
 if(t==='tasks'){const n=PD.tasks[s].filter(x=>P.done.includes(x)).length;
 const play=on&&NS.phase==='play';
 if(on){if(play)h+=miniBar()+(P.dead?'':'<button class="btn pri full" data-act="prep">Report a body</button>')}else h+=linkCard();
+h+=rpCard(r,s,on,play);
 h+=`<p class="sm">${n} of ${PD.tasks[s].length} done${on?'':`. Upload on the Ship Computer under ${COLORS[s][0]}`}.</p>
 <div class="list">${PD.tasks[s].map(x=>{const d=P.done.includes(x),head=`<span class="sn">${x+1}</span><span class="tt"><h3>${TASKS[x][0]}${TASKS[x][4]?'<span class="vb">Visual</span>':''}</h3><span class="where">${TASKS[x][1]}</span></span>`;
 return on?`<div class="task${d?' dn':''}">${head}${d?'<span class="tdone">Done</span>':play?`<button class="btn alt tcode" data-act="ptask" data-t="${x}">Enter code</button>`:''}<p class="desc">${TASKS[x][2]}</p></div>`
@@ -3471,6 +3505,17 @@ dead:()=>{P.dead=!P.dead;P.ghost=false;U.tools=0;if(P.dead)wake();save();render(
 ghost:()=>{P.ghost=true;U.tab='tasks';save();render();scrollTo(0,0)},
 shot:()=>{P.shot=!P.shot;save();render()},
 pup:()=>{U.pm={k:'up',step:'pad',d:''};renderOv()},
+rpshow:()=>{U.rp=Date.now()+RP_MS;render()},
+rphide:()=>{U.rp=0;render()},
+killask:()=>{U.pm={k:'kill'};renderOv()},
+killgo:b=>{const v=+b.dataset.s;P.kills=[...(P.kills||[]),{s:v,r:online()&&NS?NS.round||1:1,at:Date.now()}];P.cdFrom=Date.now();P.buzz=false;U.pm=null;U.rp=Date.now()+RP_MS;save();render();toast('Kill counted. Cooldown restarted.')},
+killundo:()=>{P.kills=(P.kills||[]).slice(0,-1);save();render()},
+shotask:()=>{U.pm={k:'shot'};renderOv()},
+shotgo:b=>{const v=+b.dataset.s;P.shots=[...(P.shots||[]),{s:v,r:online()&&NS?NS.round||1:1,at:Date.now()}];P.shot=true;U.pm=null;U.rp=Date.now()+RP_MS;save();render()},
+shotundo:()=>{P.shots=(P.shots||[]).slice(0,-1);P.shot=false;save();render()},
+sabgo:()=>{if(!PD||P.seat==null)return;if(netSend({t:'up',code:PD.sab,id:rid()})){P.sabRound=NS&&NS.round||1;save();render();toast('Reactor sabotage set. It goes off in 15 to 40 seconds.')}else toast('Not linked to the Ship Computer')},
+bmask:()=>{U.pm={k:'bm'};renderOv()},
+bmgo:b=>{const v=+b.dataset.s;if(!PD||v<0)return;if(netSend({t:'up',code:PD.sil[v],id:rid()})){P.bmRound=NS&&NS.round||1;U.pm=null;U.rp=Date.now()+RP_MS;save();render();toast(`${online()?NS.names[v]||COLORS[v][0]:COLORS[v][0]} can’t talk at the next meeting`)}else toast('Not linked to the Ship Computer')},
 ptask:b=>{U.pm={k:'up',step:'pad',d:'',t:+b.dataset.t};renderOv()},
 pkey:b=>{const m=U.pm;if(m&&m.d.length<3)m.d+=b.dataset.v;renderOv()},
 pdel:()=>{U.pm.d=U.pm.d.slice(0,-1);renderOv()},
@@ -3522,6 +3567,7 @@ if(mode==='hub'&&H.phase==='meet'&&H.meet&&H.meet.step==='talk'&&now>=H.meet.end
 document.querySelectorAll('[data-end]').forEach(el=>{el.textContent=fmt(+el.dataset.end-now)});
 if(U.endArm&&now>U.endArm){U.endArm=0;render()}
 if(U.leaveArm&&now>U.leaveArm){U.leaveArm=0;render()}
+if(U.rp&&now>U.rp){U.rp=0;if(mode==='player'&&!U.pm)render()}
 if(DR.wipeArm&&now>DR.wipeArm){DR.wipeArm=0;if(mode==='draw')render()}
 if(mode==='player'&&PD&&P.seat!=null&&P.seat<PG.n){if(U.tools&&now>U.tools){U.tools=0;if(U.tab==='role')render()}}
 if(isImpPhone())updCool(now);
