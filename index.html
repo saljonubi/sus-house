@@ -3218,7 +3218,7 @@ const WALL_K='sus-wall';
 function wallGet(){try{const a=JSON.parse(localStorage.getItem(WALL_K));return Array.isArray(a)?a:[]}catch(e){return []}}
 function wallSet(a){try{localStorage.setItem(WALL_K,JSON.stringify(a));return true}catch(e){return false}}
 function dNames(){if(Array.isArray(DS.names)&&DS.names.length)return DS.names;return COLORS.slice(0,Math.min(10,Math.max(4,DS.n||6))).map(c=>c[0])}
-const dDigits=()=>Array.isArray(DS.pd)&&DS.pd.length===3?DS.pd:SD[PORTRAIT];
+const dDigits=()=>SD[PORTRAIT]; // always the printed digit set (1212), never a remembered copy
 const dBd=()=>(Array.isArray(DS.bd)?DS.bd:[]).filter(i=>i>=0&&i<dNames().length);
 function dPrompt(i){const nn=dNames(),bd=dBd();if(!bd.length)return 'Draw one of the birthday people';
 if(bd.includes(i)){const o=bd.filter(x=>x!==i).map(x=>nn[x]);return o.length?`Draw ${andJoin(o)}`:'Draw a self-portrait'}
