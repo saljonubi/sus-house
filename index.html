@@ -2748,7 +2748,8 @@ set:{...ROLELESS,sil:true,tpp:4,cd:0,mask:2047,disc:90,vtime:30,bar:'meet',em:1,
 let mode='home',H=defHub(),P={},D=null,SD=[],PG=null,PD=null;
 const U={modal:null,splash:null,tools:0,tab:'role',hold:0,last:0,err:'',code:'',endArm:0,leaveArm:0,seen:{},pm:null,lastMeet:null,lastVis:null,lastPhase:null};
 const pads={L:false,R:false};
-function derive(){SD=pieceDigits(H.key);D=H.g?deal(H.g):null;PG=P.code?decode(P.code):null;PD=PG?deal(PG):null}
+const PRINTED_KEY=1212;
+function derive(){if(H&&H.key!==PRINTED_KEY)H.key=PRINTED_KEY;SD=pieceDigits(H.key);D=H.g?deal(H.g):null;PG=P.code?decode(P.code):null;PD=PG?deal(PG):null}
 function save(){store.set('sus-mode',mode);store.set('sus-hub',H);store.set('sus-player',P);if(mode==='hub')pubState()}
 const nm=i=>(H.names[i]||'').trim()||COLORS[i][0];
 // Birthday people: a list of seats (more than one birthday is allowed).
@@ -2928,8 +2929,7 @@ const shop=[...new Set([...ALWAYS,...en.flatMap(i=>TASKS[i][5])])];
 return `<div class="wrap wide"><div><button class="btn ghost sm" data-act="back">Back</button></div>
 <div class="head"><p class="eyebrow">Before the party</p><h1>Station set-up</h1><p class="lead">Each station has 3 pieces marked A, B and C. Write the letter where people can see it, and the digit somewhere they only see by doing the task: a duck’s belly, inside a cup, a cup’s base. The digits stay the same all night. Players’ codes still change every game, because their reading order changes.</p></div>
 <div class="card"><h2>Shopping list</h2><ul class="shop">${shop.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="card"><div class="opt"><div class="lb"><b>Digit set</b><span class="sm">Same number gives the same digits on any device. Only change it before you write on anything.</span></div>
-<div class="row2" style="flex:0 1 auto"><input class="in" id="dkey" type="number" inputmode="numeric" min="1000" max="9999" value="${H.key}" style="width:140px;flex:none" aria-label="Digit set number"><button class="btn ghost sm" data-act="rekey">Random</button></div></div>
+<div class="card"><div class="opt"><div class="lb"><b>Digit set ${H.key}</b><span class="sm">Locked to match your printed host sheet and cards.</span></div></div>
 <button class="btn ghost" data-act="copy">Copy everything as text</button></div>
 <div class="cards">${en.map(i=>{const t=TASKS[i];return `<div class="sc"><div class="hdr"><span class="sn">${i+1}</span><b>${t[0]}</b>${t[4]?'<span class="vb">Visual</span>':''}</div><p class="sm">${t[1]}</p><p>${t[2]}</p><p class="sm">Set up: ${t[3]}</p>${t[7]==='morse'?`<p class="sm"><b>Key card:</b> ${MKEY.join(' · ')}</p><p><b>Message card:</b><br>A ${morseWord(SD[i][0])}<br>B ${morseWord(SD[i][1])}<br>C ${morseWord(SD[i][2])}</p>`:''}<div class="pcs">${SD[i].map((d,j)=>`<div><span>Piece ${'ABC'[j]}</span><b>${d}</b></div>`).join('')}</div></div>`}).join('')}</div></div>`}
 
@@ -3424,7 +3424,7 @@ add:()=>{H.names.push('');save();render();const e=$('#nm'+(H.names.length-1));e&
 rm:b=>{const i=+b.dataset.i;if(H.names.length<=4)return;const bl0=bdl();H.names.splice(i,1);H.bday=bl0.filter(x=>x!==i).map(x=>x>i?x-1:x);if(H.names.length<6){H.set.imp=1;H.set.chaos=false}save();render()},
 cards:()=>{H.view='cards';render();scrollTo(0,0)},
 back:()=>{H.view=H.phase==='lobby'?'lobby':'setup';render()},
-rekey:()=>{H.key=1000+Math.floor(Math.random()*9000);derive();save();render();toast('New digits made')},
+
 copy:()=>{const en=TASKS.map((t,i)=>i).filter(i=>(H.set.mask>>i)&1);
 const txt='SHOPPING LIST\n'+[...new Set([...ALWAYS,...en.flatMap(i=>TASKS[i][5])])].map(x=>'- '+x).join('\n')+`\n\nSTATIONS (digit set ${H.key})\n\n`+en.map(i=>{const t=TASKS[i];return `Station ${i+1}: ${t[0]} (${t[1]})${t[4]?' [visual]':''}\n${t[2]}\nSet up: ${t[3]}\nA = ${SD[i][0]}   B = ${SD[i][1]}   C = ${SD[i][2]}${t[7]==='morse'?`\nMessage card:\nA ${morseWord(SD[i][0])}\nB ${morseWord(SD[i][1])}\nC ${morseWord(SD[i][2])}\nKey card: ${MKEY.join('   ')}`:''}`}).join('\n\n');
 try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy was blocked. Write them from this screen.'))}catch(e){toast('Copy was blocked. Write them from this screen.')}},
@@ -3493,7 +3493,7 @@ if(t.id==='code'){let v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9
 document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.name!=null)render();
 
-if(t.id==='dkey'){const k=Math.round(+t.value);if(k>=1000&&k<=9999){H.key=k;derive();save();render();toast('Digit set '+k)}else{t.value=H.key;toast('Use a number from 1000 to 9999')}}
+
 if(t.dataset.mask!=null){H.set.mask^=1<<+t.dataset.mask;save();render()}
 if(t.dataset.done!=null){const x=+t.dataset.done;P.done=P.done.includes(x)?P.done.filter(y=>y!==x):[...P.done,x];save();render()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='jf')return;const g=decode(U.code);
