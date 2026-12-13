@@ -332,6 +332,13 @@ body.ph{padding-bottom:110px}
 .jpc.lift{cursor:grabbing;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .jpc.jin{cursor:default;filter:none;pointer-events:none}
 .jprev{margin:0 auto}.jfin{width:min(100%,520px)}
+.task .tcode{grid-area:c;width:auto;min-height:46px;padding:8px 16px;font-size:16px}
+.task .tdone{grid-area:c;font-weight:800;color:var(--acc2)}
+.kd3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ks{display:grid;justify-items:center;gap:4px;padding:12px 0 16px;border-radius:18px;background:var(--s2);border:2px solid transparent}
+.ks.cur{border-color:var(--acc)}
+.ks span{font-weight:800;color:var(--mut)}
+.ks b{font:800 52px/1 Inter,sans-serif;min-height:52px}
 </style>
 <header class="hd" id="hd"><span class="logo">Sus House</span></header>
 <main id="app"><div class="wrap"><p class="mut">Loading the game…</p></div></main>
@@ -3039,14 +3046,16 @@ g.seed=pick;H.pastImp=[...past,...imps];H.lastImp=imps;
 H.balNext=balOn?dd.tasks.map((t,s)=>t.includes(BALLOON)?names[s]:null).filter(Boolean):[];
 Object.assign(H,{g,code:encode(g),phase:'lobby',view:'lobby',dead:Array(n).fill(false),em:Array(n).fill(0),done:[],fake:[],shown:0,round:1,sab:{st:'idle'},sabUsed:false,bmUsed:false,bm:null,lastBm:null,meet:null,win:null});
 derive();save();render();scrollTo(0,0)}
-function doUpload(s,code){const r=D.roles[s];
+function doUpload(s,code,want){const r=D.roles[s];
 if(r==='imp'){
 if(code===D.sab){if(!H.sabUsed&&H.sab.st==='idle'&&H.phase==='play'){H.sabUsed=true;H.sab={st:'pending',at:Date.now()+15000+Math.random()*25000}}save();return{res:'ok',vis:-1}}
 const tg=H.g.sil?D.sil.indexOf(code):-1;
 if(tg>=0&&tg<H.g.n&&tg!==s){if(!H.bmUsed&&!H.dead[tg]&&tg!==H.lastBm){H.bmUsed=true;H.bm=tg}save();return{res:'ok',vis:-1}}}
-const t=D.tasks[s].find(x=>codeFor(s,x)===code);
+const list=isCrew(s)?H.done:H.fake;let t;
+if(want!=null&&D.tasks[s].includes(want)&&codeFor(s,want)===code)t=want;
+else{const cand=D.tasks[s].filter(x=>codeFor(s,x)===code);t=cand.find(x=>!list.includes(s+'-'+x));if(t===undefined)t=cand[0]}
 if(t===undefined)return{res:'bad',vis:-1};
-const key=s+'-'+t,list=isCrew(s)?H.done:H.fake;
+const key=s+'-'+t;
 if(list.includes(key))return{res:'again',t,vis:-1};
 list.push(key);save();return{res:'ok',t,vis:isCrew(s)&&TASKS[t][4]?t:-1}}
 function sendUp(){const m=U.modal;if(!m||m.step!=='pad'||m.d.length<3)return;const out=doUpload(m.seat,m.d);m.step='prog';renderOv();beep(660,.08);
@@ -3086,7 +3095,7 @@ function reply(s,o){netPub('out/'+s,o,false)}
 function hubIn(m){if(!H.g)return;const s=+m.seat;if(!(s>=0&&s<H.g.n))return;const was=linked(s);U.seen[s]=Date.now();
 if(m.t==='hello'){if(!was&&(H.phase==='lobby'||H.phase==='play'))render();return}
 if(m.t==='up'){if(H.phase!=='play'){reply(s,{id:m.id,res:'closed'});return}
-const out=doUpload(s,String(m.code||'').replace(/\D/g,'').slice(0,3));reply(s,{id:m.id,...out});
+const wt=m.task!=null&&m.task!==''?+m.task:null;const out=doUpload(s,String(m.code||'').replace(/\D/g,'').slice(0,3),Number.isInteger(wt)?wt:null);reply(s,{id:m.id,...out});
 if(out.vis>=0){H.vis={t:out.vis,at:Date.now()};save();splash(`${TASKS[out.vis][0]} complete`,'Visual task confirmed',2600);fanfare();say(TASKS[out.vis][0]+' complete.')}
 if(H.phase==='play'&&H.done.length>=total())finish('crew','The task bar is full.');else render();return}
 if(m.t==='report'){if(H.phase!=='play'||H.dead[s]||H.sab.st==='active')return;startMeet('body',null,{rep:s,body:+m.body});return}
@@ -3133,9 +3142,10 @@ function pAlarm(){if(!online()||!NS.sab||NS.phase!=='play')return '';return `<di
 function vPModal(){const m=U.pm,box2=(t,b,cls)=>`<div class="mod${cls?' '+cls:''}" role="dialog" aria-modal="true"><div class="mh"><h2>${t}</h2><button class="x" data-act="pclose" aria-label="Close">×</button></div>${b}</div>`;
 if(m.k==='rep'){const al=(NS.names||[]).map((x,i)=>i).filter(i=>i!==P.seat&&!(NS.dead&&NS.dead[i]));
 return box2('Whose body did you find?',`<div class="tiles">${al.map(i=>`<button class="tile" data-act="prepgo" data-s="${i}">${dot(i)}<span>${pname(i)}</span></button>`).join('')}</div><p class="sm">Everyone’s phone will buzz and the meeting starts on the Ship Computer.</p>`)}
+if(m.step==='pad'&&m.t!=null)return box2(esc(TASKS[m.t][0]),`<p class="sm">Type the digits from pieces A, B and C.</p><div class="kd3" aria-live="polite">${[0,1,2].map(k=>`<div class="ks${k===m.d.length?' cur':''}"><span>${'ABC'[k]}</span><b>${m.d[k]!=null?m.d[k]:''}</b></div>`).join('')}</div><div class="kp">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-act="pkey" data-v="${k}">${k}</button>`).join('')}<button data-act="pdel">Del</button><button data-act="pkey" data-v="0">0</button><button class="go" data-act="psend"${m.d.length<3?' disabled':''}>Upload</button></div>`);
 if(m.step==='pad')return box2('Upload a code',`<p class="sm">The 3 digits in your order, from any one of your stations.</p><div class="kd" aria-live="polite">${(m.d+'___').slice(0,3)}</div><div class="kp">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-act="pkey" data-v="${k}">${k}</button>`).join('')}<button data-act="pdel">Del</button><button data-act="pkey" data-v="0">0</button><button class="go" data-act="psend"${m.d.length<3?' disabled':''}>Upload</button></div>`);
 if(m.step==='wait')return box2('Uploading…','<div class="prog"><i></i></div>');
-if(m.res==='bad')return box2('Code didn’t match','<p class="lead">Check the order on that task, then try again.</p><div class="row2"><button class="btn pri" data-act="pretry">Try again</button></div>','bad');
+if(m.res==='bad')return box2('Code didn’t match',`<p class="lead">${m.t!=null?`That isn’t the code for ${esc(TASKS[m.t][0])}. Check pieces A, B and C at the station, then try again.`:'Check the order on that task, then try again.'}</p><div class="row2"><button class="btn pri" data-act="pretry">Try again</button></div>`,'bad');
 if(m.res==='again')return box2('Already uploaded','<p class="lead">That one’s already in.</p>');
 if(m.res==='closed')return box2('Uploads are paused','<p class="lead">You can upload again once the meeting is over.</p>');
 if(m.res==='timeout')return box2('No answer','<p class="lead">The Ship Computer didn’t reply. Try again, or upload on the Ship Computer itself.</p><div class="row2"><button class="btn pri" data-act="pretry">Try again</button></div>','bad');
@@ -3150,8 +3160,8 @@ return `<div class="card"><h3>${T[0]}</h3><p class="mut">${T[1]}</p></div>`}
 function powers(r,s,on){let h='';
 if(r==='crew')h+=`<div class="card"><h2>No powers</h2><p class="mut">You’re a crewmate. Do your tasks, report bodies, and vote smart. Watch who uploads visual tasks.</p></div>`;
 if(r==='imp'){h+=`<div class="card"><h2>Kill</h2><div class="cd" id="cd"><i id="cdi"></i><span id="cdt">…</span></div><button class="btn pri full" data-act="kill">I just killed someone</button><p class="sm">When it says Kill ready: two taps on someone’s shoulder and a whisper, “you’re dead”. Tap the button so the cooldown restarts. Never in or beside the pool, never on the stairs. Use the vents to escape.</p></div>
-<div class="card"><h2>Reactor sabotage</h2><p class="mut">Upload <b style="color:var(--ink)">${PD.sab}</b> like a normal code${on?'':' at the Ship Computer'}. 15 to 40 seconds later every phone alarms and two people have to fix it at the Ship Computer, or you win. Once per round.</p><p class="mut"><b style="color:var(--ink)">Lights out:</b> once a round you may also switch off the lights in the downstairs lounge or playroom.</p></div>`;
-if(PG.sil)h+=`<div class="card"><h2>Blackmail</h2><p class="mut">Upload someone’s code like a task. At the next meeting they get an M and can’t talk. Once per round, never the same person twice in a row.</p><div class="sil">${PD.roles.map((x,i)=>i===s?'':`<span class="chip">${dot(i)}${on?pname(i):COLORS[i][0]} <b>${PD.sil[i]}</b></span>`).join('')}</div></div>`}
+<div class="card"><h2>Reactor sabotage</h2><p class="mut">${on?'Type':'Upload'} <b style="color:var(--ink)">${PD.sab}</b> ${on?'into any task’s code box':'at the Ship Computer'}. 15 to 40 seconds later every phone alarms and two people have to fix it at the Ship Computer, or you win. Once per round.</p><p class="mut"><b style="color:var(--ink)">Lights out:</b> once a round you may also switch off the lights in the downstairs lounge or playroom.</p></div>`;
+if(PG.sil)h+=`<div class="card"><h2>Blackmail</h2><p class="mut">${on?'Type someone’s code into any task’s code box.':'Upload someone’s code at the Ship Computer.'} At the next meeting they get an M and can’t talk. Once per round, never the same person twice in a row.</p><div class="sil">${PD.roles.map((x,i)=>i===s?'':`<span class="chip">${dot(i)}${on?pname(i):COLORS[i][0]} <b>${PD.sil[i]}</b></span>`).join('')}</div></div>`}
 if(r==='sheriff')h+=`<div class="card"><h2>Your shot</h2><p class="mut">Once per round, tap someone’s shoulder and say “Sheriff”. They open their Me tab and show you. ${P.shot?'Used this round. It comes back next round.':'Loaded.'}</p><button class="btn ${P.shot?'ghost':'pri'} full" data-act="shot">${P.shot?'Undo':'I used my shot'}</button></div>`;
 if(r==='engineer')h+=`<div class="card"><h2>Vents</h2><p class="mut">You can use the vents like the impostor. If someone sees you vent they’ll suspect you: explain, or keep them guessing.</p></div>`;
 if(r==='jester')h+=`<div class="card"><h2>Be sus</h2><p class="mut">Hang around bodies, fumble your alibi, vote strangely. Getting thrown in the pool is a win. Getting killed is a loss.</p></div>`;
@@ -3165,10 +3175,14 @@ let h=`<div class="wrap"><div class="me">${dot(s)}<div><b>You’re ${COLORS[s][0
 ${P.dead?'<div class="gnote">You’re a ghost. Keep doing your tasks: no talking, no pointing, no hints.</div>':''}
 ${on&&NS.phase==='lobby'?'<div class="gnote">You’re in. Check your role, then wait for the host to start round 1.</div>':''}`;
 if(t==='tasks'){const n=PD.tasks[s].filter(x=>P.done.includes(x)).length;
-if(on){if(NS.phase==='play')h+=miniBar()+`<div class="row2"><button class="btn alt" data-act="pup">Upload a code</button>${P.dead?'':'<button class="btn pri" data-act="prep">Report a body</button>'}</div>`}else h+=linkCard();
+const play=on&&NS.phase==='play';
+if(on){if(play)h+=miniBar()+(P.dead?'':'<button class="btn pri full" data-act="prep">Report a body</button>')}else h+=linkCard();
 h+=`<p class="sm">${n} of ${PD.tasks[s].length} done${on?'':`. Upload on the Ship Computer under ${COLORS[s][0]}`}.</p>
-<div class="list">${PD.tasks[s].map(x=>{const d=P.done.includes(x);return `<label class="task${d?' dn':''}"><span class="sn">${x+1}</span><span class="tt"><h3>${TASKS[x][0]}${TASKS[x][4]?'<span class="vb">Visual</span>':''}</h3><span class="where">${TASKS[x][1]}</span></span><input class="chk" type="checkbox" data-done="${x}"${d?' checked':''} aria-label="Mark ${TASKS[x][0]} done"><span class="ord">Your order <b>${ordTxt(PG,s,x)}</b></span><p class="desc">${TASKS[x][2]}</p></label>`}).join('')}</div>
-<div class="card"><h3>How your code works</h3><p class="mut">Read pieces A, B and C at the station, then put the digits in your order. If A is 4, B is 7 and C is 1, the order B → A → C makes your code 741.</p></div>`}
+<div class="list">${PD.tasks[s].map(x=>{const d=P.done.includes(x),head=`<span class="sn">${x+1}</span><span class="tt"><h3>${TASKS[x][0]}${TASKS[x][4]?'<span class="vb">Visual</span>':''}</h3><span class="where">${TASKS[x][1]}</span></span>`;
+return on?`<div class="task${d?' dn':''}">${head}${d?'<span class="tdone">Done</span>':play?`<button class="btn alt tcode" data-act="ptask" data-t="${x}">Enter code</button>`:''}<p class="desc">${TASKS[x][2]}</p></div>`
+:`<label class="task${d?' dn':''}">${head}<input class="chk" type="checkbox" data-done="${x}"${d?' checked':''} aria-label="Mark ${TASKS[x][0]} done"><span class="ord">Your order <b>${ordTxt(PG,s,x)}</b></span><p class="desc">${TASKS[x][2]}</p></label>`}).join('')}</div>
+${on?`<div class="card"><h3>How codes work</h3><p class="mut">At a station, read pieces A, B and C. Tap <b>Enter code</b> on that task and type the three digits in A, B, C order. When it’s right, the task gets crossed off.</p></div>`
+:`<div class="card"><h3>How your code works</h3><p class="mut">Read pieces A, B and C at the station, then put the digits in your order. If A is 4, B is 7 and C is 1, the order B → A → C makes your code 741.</p></div>`}`}
 else if(t==='role'){const mates=PD.roles.map((x,i)=>x==='imp'&&i!==s?COLORS[i][0]:null).filter(Boolean);
 let extra='';
 if(r==='imp'&&mates.length)extra+=PG.chaos?'<p class="xtra">There’s another impostor, and you don’t know who. Careful who you kill.</p>':`<p class="xtra">Your partner: ${mates.join(', ')}</p>`;
@@ -3457,10 +3471,14 @@ dead:()=>{P.dead=!P.dead;P.ghost=false;U.tools=0;if(P.dead)wake();save();render(
 ghost:()=>{P.ghost=true;U.tab='tasks';save();render();scrollTo(0,0)},
 shot:()=>{P.shot=!P.shot;save();render()},
 pup:()=>{U.pm={k:'up',step:'pad',d:''};renderOv()},
+ptask:b=>{U.pm={k:'up',step:'pad',d:'',t:+b.dataset.t};renderOv()},
 pkey:b=>{const m=U.pm;if(m&&m.d.length<3)m.d+=b.dataset.v;renderOv()},
 pdel:()=>{U.pm.d=U.pm.d.slice(0,-1);renderOv()},
-psend:()=>{const m=U.pm;if(!m||m.d.length<3)return;m.id=rid();if(!netSend({t:'up',code:m.d,id:m.id})){m.step='res';m.res='timeout';renderOv();return}m.step='wait';renderOv();m.to=setTimeout(()=>{if(U.pm===m&&m.step==='wait'){m.step='res';m.res='timeout';renderOv()}},9000)},
-pretry:()=>{U.pm={k:'up',step:'pad',d:''};renderOv()},
+psend:()=>{const m=U.pm;if(!m||m.d.length<3)return;m.id=rid();
+// typed as A, B, C: the phone puts real task codes (3 different digits) into this player's order; special codes go as typed
+let code=m.d;if(m.t!=null&&new Set(m.d).size===3&&PG)code=ord(PG,P.seat,m.t).map(i=>m.d[i]).join('');
+if(!netSend({t:'up',code,id:m.id,task:m.t!=null?m.t:null})){m.step='res';m.res='timeout';renderOv();return}m.step='wait';renderOv();m.to=setTimeout(()=>{if(U.pm===m&&m.step==='wait'){m.step='res';m.res='timeout';renderOv()}},9000)},
+pretry:()=>{const t=U.pm&&U.pm.t;U.pm={k:'up',step:'pad',d:'',t};renderOv()},
 pclose:()=>{U.pm=null;render()},
 prep:()=>{U.pm={k:'rep'};renderOv()},
 prepgo:b=>{netSend({t:'report',body:+b.dataset.s});U.pm=null;splash('Body reported','Go to the meeting room',2200,true);buzz(200)},
